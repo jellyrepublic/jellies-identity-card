@@ -1,0 +1,327 @@
+
+/* =================================
+   BASIC WEBSITE SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: linear-gradient(
+        -45deg,
+        #fce4ec,
+        #e6d6ff,
+        #f8dfff,
+        #dcd0ff
+    );
+
+    background-size: 400% 400%;
+    animation: dreamyBackground 12s ease infinite;
+    overflow-x: hidden;
+    color: #493568;
+}
+
+/* =================================
+   ANIMATED BACKGROUND
+================================= */
+
+@keyframes dreamyBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body::before {
+    content: "💗 ✨ 🍓 💜 🫧";
+    position: fixed;
+    top: 10%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 25px;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: floatDecor 5s ease-in-out infinite;
+    z-index: 0;
+}
+
+body::after {
+    content: "🫧 💜 🍒 ✨ 💗";
+    position: fixed;
+    bottom: 10%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 25px;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: floatDecor 6s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+@keyframes floatDecor {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* =================================
+   MAIN QUIZ CARD
+================================= */
+
+main {
+    position: relative;
+    z-index: 1;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 40px 25px;
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(150, 100, 180, 0.15);
+
+    animation: cardAppear 1s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   TEXT STYLING
+================================= */
+
+h1 {
+    color: #7545a6;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    color: #493568;
+}
+
+p {
+    color: #493568;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    background: #b49bea;
+    color: #493568;
+
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    margin-top: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:active {
+    background: #9370db;
+    transform: scale(0.97);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(100, 65, 140, 0.2);
+}
+
+/* =================================
+   ANSWER BUTTONS
+================================= */
+
+#answerButtons button {
+    display: block;
+    width: 100%;
+
+    margin: 12px auto;
+    padding: 15px;
+
+    background: #c9b6f5;
+    color: #493568;
+
+    border: 2px solid transparent;
+    border-radius: 18px;
+
+    font-size: 15px;
+}
+
+/* =================================
+   QUESTION PICTURE
+================================= */
+
+#questionImage {
+    width: 100%;
+    max-width: 250px;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+    margin: 20px auto;
+
+    box-shadow: 0 5px 15px rgba(180, 120, 180, 0.2);
+}
+
+/* =================================
+   PROGRESS BAR
+================================= */
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+
+    background: #eee5ff;
+    border-radius: 20px;
+
+    margin: 10px 0 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 10%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #c9b6f5,
+        #9370db
+    );
+
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =================================
+   NEXT BUTTON
+================================= */
+
+#nextButton {
+    background: #9370db;
+    color: white;
+}
+
+/* =================================
+   RESULT SCREEN
+================================= */
+
+#resultArea {
+    padding: 20px 0;
+}
+
+#resultName {
+    color: #7545a6;
+    margin: 20px 0;
+}
+
+#resultDescription {
+    color: #493568;
+    line-height: 1.7;
+}
+
+/* =================================
+   QUESTION ANIMATION
+================================= */
+
+#questionText,
+#questionImage,
+#answerButtons {
+    animation: questionAppear 0.5s ease;
+}
+
+@keyframes questionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   PAKISTANI JELLIES FOOTER
+================================= */
+
+footer.jelly-footer {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    max-width: 450px;
+
+    margin: 25px auto 0;
+    padding: 15px 10px;
+
+    text-align: center;
+}
+
+footer.jelly-footer p {
+    width: 100%;
+    text-align: center;
+
+    color: #493568;
+    font-size: 14px;
+
+    margin: 8px 0;
+}
+
+footer.jelly-footer .hashtags {
+    color: #8052b5;
+    font-weight: bold;
+    line-height: 1.8;
+}
