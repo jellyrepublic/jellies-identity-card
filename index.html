@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,77 +13,241 @@
 
 <body>
 
-    <main>
+    <main class="container">
 
-        
-<div id="introArea">
+        <!-- WELCOME SCREEN -->
 
-    <p class="welcome-label">♡ THE JELLY UNIVERSE ♡</p>
+        <section id="introArea" class="panel">
 
-    <h1>WELCOME, JELLY! 🎀</h1>
+            <p class="welcome-label">♡ THE JELLY UNIVERSE ♡</p>
 
-    <p class="welcome-tagline">
-        Where every Jelly has a story
-        and Boom has our hearts. ♡
-    </p>
+            <h1>WELCOME, JELLY! 🎀</h1>
 
-    <p class="welcome-description">
-        A little corner of the internet
-        made with love for Boom Tharatorn
-        and all the Jellies around the world.
-    </p>
+            <p class="welcome-tagline">
+                Where every Jelly has a story
+                and Boom has our hearts. ♡
+            </p>
 
-    <div class="welcome-decoration">
-        💗 ✨ 🫧 🎀 ✨ 💗
-    </div>
+            <p class="welcome-description">
+                A little corner of the internet
+                made with love for Boom Tharatorn
+                and all the Jellies around the world.
+            </p>
 
-    <button id="startButton">
-        Let's Find Your Jelly ♡
-    </button>
+            <div class="welcome-decoration">
+                💗 ✨ 🫧 🎀 ✨ 💗
+            </div>
 
-  
+            <button id="startButton" class="main-button">
+                Let's Find Your Jelly ♡
+            </button>
 
-</div>
+        </section>
 
-        <div id="quizArea" style="display: none;">
 
-            <p id="questionCounter"></p>
+        <!-- QUIZ SCREEN -->
 
-            <h2 id="questionText"></h2>
+        <section id="quizArea" class="panel" hidden>
 
-            <img id="questionImage" src="" alt="Jelly quiz picture">
+            <div class="quiz-top">
+                <p id="questionCounter">QUESTION 1 / 12</p>
+                <p id="progressLabel">0% completed</p>
+            </div>
 
             <div class="progress-container">
                 <div id="progressBar"></div>
             </div>
 
-            <div id="answerButtons"></div>
+            <h2 id="questionText"></h2>
 
-            <button id="nextButton" disabled>Next</button>
+            <img
+                id="questionImage"
+                src=""
+                alt="Jelly quiz picture"
+                hidden
+            >
 
-        </div>
+            <div id="answerButtons" class="answer-list"></div>
 
-        <div id="resultArea" style="display: none;">
+            <button id="nextButton" class="main-button" disabled>
+                Next Question
+            </button>
 
-            <h2>Your Jelly Personality Is...</h2>
+        </section>
+
+
+        <!-- RESULT SCREEN -->
+
+        <section id="resultArea" class="panel" hidden>
+
+            <div class="result-icon">💜</div>
+
+            <p class="eyebrow">YOUR JELLY PERSONALITY IS</p>
 
             <h1 id="resultName"></h1>
 
             <p id="resultDescription"></p>
 
-            <button id="restartButton">Play Again 💗</button>
+            <button id="identityButton" class="main-button">
+                Create My Jelliee Identity Card ✨
+            </button>
 
-        </div>
+            <button id="restartButton" class="secondary-button">
+                Play Again 💗
+            </button>
+
+        </section>
+
+
+        <!-- IDENTITY CARD FORM -->
+
+        <section id="cardBuilder" class="panel" hidden>
+
+            <div class="result-icon">🪼</div>
+
+            <p class="eyebrow">WELCOME TO THE JELLY REPUBLIC</p>
+
+            <h2>Create Your Identity Card</h2>
+
+            <p class="intro-text">
+                Your identity, your rules. Complete your details
+                and create your own Jelliee card!
+            </p>
+
+            <label for="jellyName">Jelliee Name</label>
+
+            <input
+                type="text"
+                id="jellyName"
+                placeholder="Write your name here"
+                maxlength="25"
+            >
+
+            <label for="jellyTitle">Jelliee Title</label>
+
+            <input
+                type="text"
+                id="jellyTitle"
+                readonly
+                placeholder="Your quiz title appears here"
+            >
+
+            <label for="jellyIdentity">Choose Your Identity</label>
+
+            <select id="jellyIdentity">
+
+                <option value="Boom's Number One Defender">
+                    Boom's Number One Defender
+                </option>
+
+                <option value="Full-Time Boom Enthusiast">
+                    Full-Time Boom Enthusiast
+                </option>
+
+                <option value="Victim of Tharatorn's Face Card">
+                    Victim of Tharatorn's Face Card
+                </option>
+
+                <option value="Boom's Self-Appointed Wife">
+                    Boom's Self-Appointed Wife
+                </option>
+
+                <option value="Professional Boom Rewatcher">
+                    Professional Boom Rewatcher
+                </option>
+
+                <option value="Tharatorn's Unpaid PR Manager">
+                    Tharatorn's Unpaid PR Manager
+                </option>
+
+                <option value="CEO of Missing Boom">
+                    CEO of Missing Boom
+                </option>
+
+                <option value="Certified Jelly in Love">
+                    Certified Jelly in Love
+                </option>
+
+                <option value="Boom's Biggest Cheerleader">
+                    Boom's Biggest Cheerleader
+                </option>
+
+                <option value="Mentally Living in Boom's World">
+                    Mentally Living in Boom's World
+                </option>
+
+            </select>
+
+            <label for="boomPhoto">
+                Upload Your Favourite Boom Picture (Optional)
+            </label>
+
+            <input
+                type="file"
+                id="boomPhoto"
+                accept="image/*"
+            >
+
+            <p class="small-text">
+                Leave this empty to use the website's default Boom picture.
+            </p>
+
+            <button id="generateCardButton" class="main-button">
+                Generate My Identity Card ✨
+            </button>
+
+            <button id="backToResultButton" class="secondary-button">
+                Go Back
+            </button>
+
+        </section>
+
+
+        <!-- GENERATED IDENTITY CARD -->
+
+        <section id="cardArea" class="panel card-panel" hidden>
+
+            <p class="eyebrow">YOUR OFFICIAL-LOOKING FAN CREATION</p>
+
+            <h2>Your Jelliee Identity Card 💜</h2>
+
+            <canvas
+                id="identityCanvas"
+                width="1200"
+                height="800"
+            ></canvas>
+
+            <button id="downloadCardButton" class="main-button">
+                Download My Identity Card 💜
+            </button>
+
+            <button id="editCardButton" class="secondary-button">
+                Edit My Details
+            </button>
+
+            <button id="restartFromCardButton" class="secondary-button">
+                Take the Quiz Again 💗
+            </button>
+
+        </section>
 
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer class="jelly-footer">
+
         <p>Made with love for Boom & all the Jellies 💗</p>
+
         <p class="hashtags">
             #PakistaniJellies #BoomTharatorn #Jellies
         </p>
+
         <p>Sending love from Pakistan 🇵🇰</p>
+
     </footer>
+
 
     <script src="script.js"></script>
 
