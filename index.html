@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,79 +11,152 @@
 
 <body>
 
-    <main>
+<main class="container">
 
-        
-<div id="introArea">
+    <section id="introArea">
+        <div class="sparkle">✦ ✧ ✦</div>
 
-    <p class="welcome-label">♡ THE JELLY UNIVERSE ♡</p>
+        <h1>What Type of Jelly Are You?</h1>
 
-    <h1>WELCOME, JELLY! 🎀</h1>
+        <p class="subtitle">A little quiz for Boom's Jellies 💜</p>
 
-    <p class="welcome-tagline">
-        Where every Jelly has a story
-        and Boom has our hearts. ♡
-    </p>
-
-    <p class="welcome-description">
-        A little corner of the internet
-        made with love for Boom Tharatorn
-        and all the Jellies around the world.
-    </p>
-
-    <div class="welcome-decoration">
-        💗 ✨ 🫧 🎀 ✨ 💗
-    </div>
-
-    <button id="startButton">
-        Let's Find Your Jelly ♡
-    </button>
-
-  
-
-</div>
-
-        <div id="quizArea" style="display: none;">
-
-            <p id="questionCounter"></p>
-
-            <h2 id="questionText"></h2>
-
-            <img id="questionImage" src="" alt="Jelly quiz picture">
-
-            <div class="progress-container">
-                <div id="progressBar"></div>
-            </div>
-
-            <div id="answerButtons"></div>
-
-            <button id="nextButton" disabled>Next</button>
-
-        </div>
-
-        <div id="resultArea" style="display: none;">
-
-            <h2>Your Jelly Personality Is...</h2>
-
-            <h1 id="resultName"></h1>
-
-            <p id="resultDescription"></p>
-
-            <button id="restartButton">Play Again 💗</button>
-
-        </div>
-
-    </main>
-
-    <footer class="jelly-footer">
-        <p>Made with love for Boom & all the Jellies 💗</p>
-        <p class="hashtags">
-            #PakistaniJellies #BoomTharatorn #Jellies
+        <p>
+            Seven Boom-related questions, one Jelly personality
+            and your very own Jelly Republic identity card!
         </p>
-        <p>Sending love from Pakistan 🇵🇰</p>
-    </footer>
 
-    <script src="script.js"></script>
+        <button id="startButton">Start Quiz 💜</button>
+    </section>
+
+
+    <section id="quizArea" style="display:none;">
+
+        <p id="questionNumber"></p>
+
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="answerButtons"></div>
+
+        <button id="nextButton" disabled>Next ➜</button>
+
+    </section>
+
+
+    <section id="resultArea" style="display:none;">
+
+        <p class="result-small">YOUR JELLY PERSONALITY IS</p>
+
+        <h1 id="resultName"></h1>
+
+        <p id="resultDescription"></p>
+
+        <div class="card-builder">
+
+            <h2>💜 Create Your Jelly Identity Card</h2>
+
+            <p>Make your own identity. Every Jelly gets one!</p>
+
+            <label for="jellyName">Jelly Name</label>
+            <input
+                type="text"
+                id="jellyName"
+                placeholder="Enter your name"
+                maxlength="25"
+            >
+
+            <label for="jellyTitle">Your Title</label>
+            <input
+                type="text"
+                id="jellyTitle"
+                placeholder="Write your own title"
+                maxlength="35"
+            >
+
+            <label for="jellyIdentity">Your Identity</label>
+
+            <select id="jellyIdentity">
+
+                <option value="Boom's Number One Defender">
+                    Boom's Number One Defender
+                </option>
+
+                <option value="Full-Time Boom Enthusiast">
+                    Full-Time Boom Enthusiast
+                </option>
+
+                <option value="Victim of Tharatorn's Face Card">
+                    Victim of Tharatorn's Face Card
+                </option>
+
+                <option value="Boom's Self-Appointed Wife">
+                    Boom's Self-Appointed Wife
+                </option>
+
+                <option value="Professional Boom Rewatcher">
+                    Professional Boom Rewatcher
+                </option>
+
+                <option value="Tharatorn's Unpaid PR Manager">
+                    Tharatorn's Unpaid PR Manager
+                </option>
+
+                <option value="CEO of Missing Boom">
+                    CEO of Missing Boom
+                </option>
+
+                <option value="Certified Jelly in Love">
+                    Certified Jelly in Love
+                </option>
+
+                <option value="Boom's Biggest Cheerleader">
+                    Boom's Biggest Cheerleader
+                </option>
+
+                <option value="Mentally Living in Boom's World">
+                    Mentally Living in Boom's World
+                </option>
+
+            </select>
+
+
+            <label for="boomPhoto">Upload Your Favourite Boom Picture (Optional)</label>
+
+            <input
+                type="file"
+                id="boomPhoto"
+                accept="image/*"
+            >
+
+            <button id="generateCardButton">
+                Generate My Identity Card ✨
+            </button>
+
+        </div>
+
+
+        <div id="cardArea" style="display:none;">
+
+            <h2>Your Jelly Republic ID 💜</h2>
+
+            <canvas id="identityCanvas" width="1000" height="620"></canvas>
+
+            <button id="downloadCardButton">
+                Download My Identity Card
+            </button>
+
+        </div>
+
+        <button id="restartButton">Play Again 💗</button>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
 
 </body>
 </html>
