@@ -1,795 +1,588 @@
 
-// =====================================
-// 12 BOOM-RELATED QUESTIONS
-// =====================================
-
 const questions = [
-
-    {
-        question: "Boom suddenly uploads a new picture. What's your reaction?",
-        answers: [
-            "Save it before even liking it.",
-            "Zoom in like I'm investigating a crime.",
-            "Scream, repost and disappear.",
-            "Stare at it for the next 45 minutes."
-        ],
-        types: [0, 4, 5, 2]
-    },
-
-    {
-        question: "You get one whole day with Boom. What are you doing?",
-        answers: [
-            "Talking to him about absolutely everything.",
-            "Taking a million pictures together.",
-            "Following him around like a lost puppy.",
-            "Trying to act normal and failing immediately."
-        ],
-        types: [3, 5, 1, 4]
-    },
-
-    {
-        question: "Why do you like Boom so much?",
-        answers: [
-            "His smile. It fixes my entire day.",
-            "His personality and adorable energy.",
-            "His acting and talent.",
-            "The obsession with his abs. I'm not even sorry."
-        ],
-        types: [3, 0, 2, 6]
-    },
-
-    {
-        question: "Boom hasn't posted anything for days. What do you do?",
-        answers: [
-            "Wait patiently. I respect his peace.",
-            "Check his social media every five minutes.",
-            "Start missing him dramatically.",
-            "Become an unpaid detective looking for updates."
-        ],
-        types: [1, 4, 3, 6]
-    },
-
-    {
-        question: "Boom is going live. What's your first move?",
-        answers: [
-            "Cancel everything. This is an emergency.",
-            "Get snacks and prepare for the live.",
-            "Start screaming in the group chat.",
-            "Watch quietly and admire him."
-        ],
-        types: [1, 3, 5, 2]
-    },
-
-    {
-        question: "Which Boom moment would you replay forever?",
-        answers: [
-            "His cutest smile.",
-            "His funniest chaotic moments.",
-            "His most handsome pictures.",
-            "His acting scenes that made me emotional."
-        ],
-        types: [0, 4, 6, 2]
-    },
-
-    {
-        question: "Boom says hello to you. What happens next?",
-        answers: [
-            "I forget how to speak.",
-            "I smile for the next three business years.",
-            "I tell everyone I know.",
-            "I ask him for a picture and try to stay alive."
-        ],
-        types: [1, 3, 5, 4]
-    },
-
-    {
-        question: "If Boom invited you to his event, what would you do?",
-        answers: [
-            "Prepare my outfit three weeks in advance.",
-            "Make a whole list of things I want to say.",
-            "Take pictures and enjoy every second.",
-            "Probably faint before I even arrive."
-        ],
-        types: [2, 3, 5, 1]
-    },
-
-    {
-        question: "What's your biggest weakness when it comes to Boom?",
-        answers: [
-            "That smile. I'm finished.",
-            "His eyes. Don't ask me to explain.",
-            "His voice. Instant happiness.",
-            "Literally everything. I have no defence."
-        ],
-        types: [0, 6, 3, 4]
-    },
-
-    {
-        question: "Boom announces a new project. What's your response?",
-        answers: [
-            "I'll support him no matter what.",
-            "Start telling every Jelly I know.",
-            "Prepare myself for another emotional journey.",
-            "Become his unofficial PR manager."
-        ],
-        types: [3, 5, 2, 6]
-    },
-
-    {
-        question: "You find an old Boom interview you haven't watched. What do you do?",
-        answers: [
-            "Watch it immediately.",
-            "Save it for my next free moment.",
-            "Send it to the group chat.",
-            "Watch it repeatedly and analyse every detail."
-        ],
-        types: [1, 2, 5, 4]
-    },
-
-    {
-        question: "If you could tell Boom one thing, what would it be?",
-        answers: [
-            "Thank you for making so many people happy.",
-            "Please never stop smiling.",
-            "We're always cheering for you.",
-            "You have no idea how obsessed your Jellies are!"
-        ],
-        types: [3, 0, 5, 6]
-    }
-
+  {
+    question: "Boom suddenly uploads a new picture. What's your reaction?",
+    answers: [
+      "Save it before even liking it.",
+      "Zoom in like I'm investigating a crime.",
+      "Scream, repost and disappear.",
+      "Stare at it for the next 45 minutes."
+    ],
+    types: [0, 1, 5, 2]
+  },
+  {
+    question: "What happens when Boom goes live?",
+    answers: [
+      "Cancel everything. This is an emergency.",
+      "Watch silently and smile at my screen.",
+      "Comment like he can actually hear me.",
+      "Record everything for historical purposes."
+    ],
+    types: [1, 2, 5, 4]
+  },
+  {
+    question: "Which Boom detail catches your attention first?",
+    answers: [
+      "His smile. It's actually unfair.",
+      "His personality and chaotic energy.",
+      "The obsession with his abs. I'm not even sorry.",
+      "Literally everything. No further questions."
+    ],
+    types: [0, 1, 3, 6]
+  },
+  {
+    question: "Boom announces a new project. What do you do?",
+    answers: [
+      "Start planning my entire schedule around it.",
+      "Tell everyone I know.",
+      "Wait for updates like a professional investigator.",
+      "Already preparing my emotional support."
+    ],
+    types: [5, 4, 1, 0]
+  },
+  {
+    question: "Someone says they don't understand the Boom hype.",
+    answers: [
+      "Prepare a presentation with evidence.",
+      "Respectfully disagree. Very respectfully.",
+      "Send them 50 pictures.",
+      "Their loss, honestly."
+    ],
+    types: [4, 0, 5, 3]
+  },
+  {
+    question: "Choose your ideal day with Boom content.",
+    answers: [
+      "Rewatching all his old interviews.",
+      "Watching edits until 4 AM.",
+      "Looking through every photo ever posted.",
+      "Laughing at his funniest moments."
+    ],
+    types: [2, 6, 4, 1]
+  },
+  {
+    question: "How do you react when Boom smiles?",
+    answers: [
+      "My day is officially fixed.",
+      "I forget how to function.",
+      "Screenshot. Wallpaper. Everything.",
+      "I become the loudest person alive."
+    ],
+    types: [0, 3, 4, 5]
+  },
+  {
+    question: "What would your job be in the Boom fandom?",
+    answers: [
+      "Head of Boom's unofficial PR department.",
+      "Chief investigator of every update.",
+      "Professional editor and repost machine.",
+      "Full-time emotional support Jelly."
+    ],
+    types: [4, 1, 5, 0]
+  },
+  {
+    question: "Boom hasn't posted for a while. What now?",
+    answers: [
+      "Checking his account every five minutes.",
+      "Rewatching old content to survive.",
+      "Making dramatic announcements.",
+      "Pretending I'm okay. I'm not."
+    ],
+    types: [1, 2, 5, 3]
+  },
+  {
+    question: "Pick a word that describes your fandom life.",
+    answers: [
+      "Chaotic.",
+      "Dedicated.",
+      "Delusional.",
+      "Unconditional."
+    ],
+    types: [1, 4, 6, 0]
+  },
+  {
+    question: "If you could tell Boom one thing, what would it be?",
+    answers: [
+      "Please keep smiling.",
+      "You have no idea how loved you are.",
+      "Please post more often.",
+      "Thank you for making us happy."
+    ],
+    types: [0, 2, 5, 3]
+  },
+  {
+    question: "Finally, how much of your brain space does Boom occupy?",
+    answers: [
+      "A reasonable amount. Definitely.",
+      "About 99.9 percent.",
+      "I have officially lost control.",
+      "There is no brain space left."
+    ],
+    types: [2, 6, 1, 3]
+  }
 ];
 
-
-// =====================================
-// 7 JELLY PERSONALITIES
-// =====================================
-
+// Seven Jelly personalities — no fruit names!
 const jellyResults = [
-
-    {
-        name: "Strawberry Jelly 🍓",
-        title: "The Sweetest Jelly",
-        description: "Sweet, affectionate and full of love. You support Boom with your whole heart."
-    },
-
-    {
-        name: "Mango Jelly 🥭",
-        title: "The Chaos Jelly",
-        description: "Energetic, adventurous and playful. Every Boom update becomes an event."
-    },
-
-    {
-        name: "Grape Jelly 🍇",
-        title: "The Dreamy Jelly",
-        description: "Creative, dreamy and imaginative. Your mind is permanently in the Boom universe."
-    },
-
-    {
-        name: "Peach Jelly 🍑",
-        title: "The Caring Jelly",
-        description: "Gentle, caring and comforting. Your love and support for Boom are endless."
-    },
-
-    {
-        name: "Lemon Jelly 🍋",
-        title: "The Savage Jelly",
-        description: "Witty, curious and spontaneous. You always have something to say about Boom."
-    },
-
-    {
-        name: "Watermelon Jelly 🍉",
-        title: "The Social Butterfly Jelly",
-        description: "Cheerful, sociable and lively. You bring the whole Jelly community together."
-    },
-
-    {
-        name: "Cherry Jelly 🍒",
-        title: "The Fearless Jelly",
-        description: "Bold, passionate and determined. Nobody can compete with your dedication."
-    }
-
+  {
+    name: "The Sweetheart",
+    title: "Professional Boom Admirer",
+    description: "You're the soft-hearted Jelly. One smile from Boom and your entire day becomes better. You spread love, support and positive energy everywhere."
+  },
+  {
+    name: "The Chaos Magnet",
+    title: "CEO of Boom-Related Chaos",
+    description: "Peace was never an option. You're loud, funny, dramatic and always ready to turn a simple Boom update into a whole event."
+  },
+  {
+    name: "The Dreamer",
+    title: "Full-Time Resident of Boom's World",
+    description: "Your imagination has no limits. You replay moments, save memories and somehow find a way to think about Boom in every situation."
+  },
+  {
+    name: "The Loyal Jelly",
+    title: "Boom's Forever Supporter",
+    description: "Your loyalty is unmatched. Through every update, project and quiet day, you're always here supporting Boom with your whole heart."
+  },
+  {
+    name: "The Savage One",
+    title: "Tharatorn's Unpaid PR Manager",
+    description: "You have opinions, receipts and absolutely no hesitation. You defend your favourite and bring the energy whenever needed."
+  },
+  {
+    name: "The Social Butterfly",
+    title: "Full-Time Fandom Representative",
+    description: "You love sharing, posting, laughing and connecting with other Jellies. The fandom would be a lot quieter without you."
+  },
+  {
+    name: "The Fearless Jelly",
+    title: "Victim of Tharatorn's Face Card",
+    description: "You have accepted your fate. One picture, one smile and one update are enough to send you into another dimension."
+  }
 ];
 
-
-// =====================================
-// HTML ELEMENTS
-// =====================================
-
-const startButton = document.getElementById("startButton");
 const introArea = document.getElementById("introArea");
 const quizArea = document.getElementById("quizArea");
-
-const questionText = document.getElementById("questionText");
-const questionNumber = document.getElementById("questionNumber");
-const progressBar = document.getElementById("progressBar");
-
-const answerButtons = document.getElementById("answerButtons");
-const nextButton = document.getElementById("nextButton");
-
 const resultArea = document.getElementById("resultArea");
+const cardBuilder = document.getElementById("cardBuilder");
+const cardArea = document.getElementById("cardArea");
+
+const startButton = document.getElementById("startButton");
+const nextButton = document.getElementById("nextButton");
+const identityButton = document.getElementById("identityButton");
+const generateCardButton = document.getElementById("generateCardButton");
+const downloadCardButton = document.getElementById("downloadCardButton");
+const restartButton = document.getElementById("restartButton");
+
+const questionNumber = document.getElementById("questionNumber");
+const progressLabel = document.getElementById("progressLabel");
+const progressBar = document.getElementById("progressBar");
+const questionText = document.getElementById("questionText");
+const answerButtons = document.getElementById("answerButtons");
+
 const resultName = document.getElementById("resultName");
 const resultDescription = document.getElementById("resultDescription");
-
-const restartButton = document.getElementById("restartButton");
 
 const jellyName = document.getElementById("jellyName");
 const jellyTitle = document.getElementById("jellyTitle");
 const jellyIdentity = document.getElementById("jellyIdentity");
-
 const boomPhoto = document.getElementById("boomPhoto");
 
-const generateCardButton = document.getElementById("generateCardButton");
-const cardArea = document.getElementById("cardArea");
-
-const identityCanvas = document.getElementById("identityCanvas");
-const ctx = identityCanvas.getContext("2d");
-
-const downloadCardButton = document.getElementById("downloadCardButton");
-
-
-// =====================================
-// QUIZ VARIABLES
-// =====================================
+const canvas = document.getElementById("identityCanvas");
+const ctx = canvas.getContext("2d");
 
 let currentQuestion = 0;
-
-let scores = [0, 0, 0, 0, 0, 0, 0];
-
-let selectedAnswer = null;
-
+let selectedType = null;
+let scores = Array(7).fill(0);
 let finalResultIndex = 0;
+let uploadedImage = null;
+let memberNumber = Math.floor(1000 + Math.random() * 9000);
 
+const defaultBoomImage = new Image();
+defaultBoomImage.src = "boom-hero.jpg";
 
-// =====================================
-// START QUIZ
-// =====================================
+startButton.addEventListener("click", startQuiz);
+nextButton.addEventListener("click", nextQuestion);
+identityButton.addEventListener("click", openCardBuilder);
+generateCardButton.addEventListener("click", generateCard);
+downloadCardButton.addEventListener("click", downloadCard);
+restartButton.addEventListener("click", restartQuiz);
 
-startButton.addEventListener("click", function() {
+function startQuiz() {
+  currentQuestion = 0;
+  scores = Array(7).fill(0);
 
-    introArea.style.display = "none";
+  introArea.hidden = true;
+  resultArea.hidden = true;
+  quizArea.hidden = false;
 
-    quizArea.style.display = "block";
-
-    showQuestion();
-
-});
-
-
-// =====================================
-// SHOW QUESTIONS
-// =====================================
+  showQuestion();
+}
 
 function showQuestion() {
+  const question = questions[currentQuestion];
 
-    const current = questions[currentQuestion];
+  selectedType = null;
+  nextButton.disabled = true;
 
-    questionText.textContent = current.question;
+  questionNumber.textContent =
+    `QUESTION ${currentQuestion + 1} / ${questions.length}`;
 
-    questionNumber.textContent =
-        "QUESTION " + (currentQuestion + 1) + " OF " + questions.length;
+  const progress = (currentQuestion / questions.length) * 100;
+  progressBar.style.width = progress + "%";
+  progressLabel.textContent = Math.round(progress) + "% completed";
 
-    progressBar.style.width =
-        ((currentQuestion + 1) / questions.length * 100) + "%";
+  questionText.textContent = question.question;
+  answerButtons.innerHTML = "";
 
-    answerButtons.innerHTML = "";
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
 
-    selectedAnswer = null;
+    button.className = "answer-button";
+    button.textContent = answer;
 
-    nextButton.disabled = true;
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".answer-button").forEach(btn => {
+        btn.classList.remove("selected");
+      });
 
-    current.answers.forEach(function(answer, index) {
-
-        const button = document.createElement("button");
-
-        button.textContent = answer;
-
-        button.addEventListener("click", function() {
-
-            selectedAnswer = current.types[index];
-
-            document.querySelectorAll("#answerButtons button")
-                .forEach(function(btn) {
-
-                    btn.classList.remove("selected");
-
-                });
-
-            button.classList.add("selected");
-
-            nextButton.disabled = false;
-
-        });
-
-        answerButtons.appendChild(button);
-
+      button.classList.add("selected");
+      selectedType = question.types[index];
+      nextButton.disabled = false;
     });
 
+    answerButtons.appendChild(button);
+  });
+
+  nextButton.textContent =
+    currentQuestion === questions.length - 1
+      ? "See My Result 💜"
+      : "Next Question";
 }
 
+function nextQuestion() {
+  if (selectedType === null) return;
 
-// =====================================
-// NEXT BUTTON
-// =====================================
+  scores[selectedType]++;
 
-nextButton.addEventListener("click", function() {
+  currentQuestion++;
 
-    if (selectedAnswer === null) {
-        return;
-    }
-
-    scores[selectedAnswer]++;
-
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-
-        showQuestion();
-
-    } else {
-
-        showResult();
-
-    }
-
-});
-
-
-// =====================================
-// SHOW FINAL RESULT
-// =====================================
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
 
 function showResult() {
+  quizArea.hidden = true;
+  resultArea.hidden = false;
 
-    let highestScore = Math.max(...scores);
+  const highestScore = Math.max(...scores);
+  const winners = [];
 
-    finalResultIndex = scores.indexOf(highestScore);
+  scores.forEach((score, index) => {
+    if (score === highestScore) {
+      winners.push(index);
+    }
+  });
 
-    quizArea.style.display = "none";
+  finalResultIndex = winners[
+    Math.floor(Math.random() * winners.length)
+  ];
 
-    resultArea.style.display = "block";
+  const result = jellyResults[finalResultIndex];
 
-    resultName.textContent =
-        jellyResults[finalResultIndex].name;
+  resultName.textContent = result.name;
+  resultDescription.textContent = result.description;
 
-    resultDescription.textContent =
-        jellyResults[finalResultIndex].description;
-
-    // Automatically assign Jelliee Title
-    jellyTitle.value =
-        jellyResults[finalResultIndex].title;
-
-    cardArea.style.display = "none";
-
+  progressBar.style.width = "100%";
+  progressLabel.textContent = "100% completed";
 }
 
+function openCardBuilder() {
+  resultArea.hidden = true;
+  cardBuilder.hidden = false;
 
-// =====================================
-// GENERATE IDENTITY CARD
-// =====================================
+  jellyTitle.value = jellyResults[finalResultIndex].title;
+}
 
-generateCardButton.addEventListener("click", function() {
+function generateCard() {
+  const name = jellyName.value.trim();
 
-    const name = jellyName.value.trim();
+  if (!name) {
+    alert("Please enter your Jelliee name first! 💜");
+    jellyName.focus();
+    return;
+  }
 
-    const title = jellyTitle.value.trim();
+  cardBuilder.hidden = true;
+  cardArea.hidden = false;
 
-    const identity = jellyIdentity.value;
+  const file = boomPhoto.files[0];
 
-    if (name === "") {
+  if (file) {
+    const reader = new FileReader();
 
-        alert("Please enter your Jelliee Name first! 💜");
+    reader.onload = function(event) {
+      const image = new Image();
 
-        jellyName.focus();
+      image.onload = function() {
+        uploadedImage = image;
+        drawIdentityCard();
+      };
 
-        return;
+      image.onerror = function() {
+        alert("This picture could not be opened. Using the default photo instead.");
+        uploadedImage = null;
+        drawIdentityCard();
+      };
 
-    }
+      image.src = event.target.result;
+    };
 
-    if (title === "") {
+    reader.readAsDataURL(file);
+  } else {
+    uploadedImage = null;
 
-        alert("Your Jelliee Title is missing!");
-
-        return;
-
-    }
-
-    const file = boomPhoto.files[0];
-
-    if (file) {
-
-        const reader = new FileReader();
-
-        reader.onload = function(event) {
-
-            const photo = new Image();
-
-            photo.onload = function() {
-
-                drawIdentityCard(name, title, identity, photo);
-
-            };
-
-            photo.src = event.target.result;
-
-        };
-
-        reader.readAsDataURL(file);
-
+    if (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0) {
+      drawIdentityCard();
     } else {
-
-        drawIdentityCard(name, title, identity, null);
-
+      defaultBoomImage.onload = drawIdentityCard;
+      defaultBoomImage.onerror = function() {
+        drawIdentityCard();
+      };
     }
-
-});
-
-
-// =====================================
-// DRAW IDENTITY CARD
-// =====================================
-
-function drawIdentityCard(name, title, identity, photo) {
-
-    const width = identityCanvas.width;
-    const height = identityCanvas.height;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Background
-
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-
-    gradient.addColorStop(0, "#2e1b50");
-    gradient.addColorStop(0.5, "#60418c");
-    gradient.addColorStop(1, "#b49bdb");
-
-    ctx.fillStyle = gradient;
-
-    ctx.fillRect(0, 0, width, height);
-
-
-    // Decorative borders
-
-    ctx.strokeStyle = "#e6d9ff";
-    ctx.lineWidth = 5;
-
-    ctx.strokeRect(15, 15, width - 30, height - 30);
-
-    ctx.strokeStyle = "#bfa9e8";
-    ctx.lineWidth = 2;
-
-    ctx.strokeRect(27, 27, width - 54, height - 54);
-
-
-    // Header
-
-    ctx.fillStyle = "#f4eaff";
-
-    ctx.font = "bold 37px Arial";
-
-    ctx.fillText("JELLY REPUBLIC", 50, 85);
-
-    ctx.font = "bold 18px Arial";
-
-    ctx.fillText("JELLIEE IDENTITY CARD", 52, 120);
-
-    ctx.fillStyle = "#d9c8f4";
-
-    ctx.font = "bold 15px Arial";
-
-    ctx.fillText("FAN-MADE COLLECTOR CARD", 52, 155);
-
-
-    // Divider
-
-    ctx.fillStyle = "#d8c9ee";
-
-    ctx.fillRect(50, 177, 900, 3);
-
-
-    // Boom photo
-
-    const photoX = 55;
-    const photoY = 210;
-    const photoW = 310;
-    const photoH = 310;
-
-    ctx.fillStyle = "#eee4ff";
-
-    ctx.fillRect(photoX - 7, photoY - 7, photoW + 14, photoH + 14);
-
-    if (photo) {
-
-        ctx.save();
-
-        ctx.beginPath();
-
-        ctx.rect(photoX, photoY, photoW, photoH);
-
-        ctx.clip();
-
-        const scale = Math.max(
-            photoW / photo.width,
-            photoH / photo.height
-        );
-
-        const scaledWidth = photo.width * scale;
-        const scaledHeight = photo.height * scale;
-
-        const x = photoX + (photoW - scaledWidth) / 2;
-        const y = photoY + (photoH - scaledHeight) / 2;
-
-        ctx.drawImage(photo, x, y, scaledWidth, scaledHeight);
-
-        ctx.restore();
-
-    } else {
-
-        ctx.fillStyle = "#d8c6f2";
-
-        ctx.fillRect(photoX, photoY, photoW, photoH);
-
-        ctx.fillStyle = "#65468e";
-
-        ctx.textAlign = "center";
-
-        ctx.font = "bold 26px Arial";
-
-        ctx.fillText("BOOM", photoX + photoW / 2, photoY + 135);
-
-        ctx.font = "20px Arial";
-
-        ctx.fillText("THARATORN", photoX + photoW / 2, photoY + 175);
-
-        ctx.font = "15px Arial";
-
-        ctx.fillText("YOUR FAVOURITE JELLY", photoX + photoW / 2, photoY + 215);
-
-        ctx.textAlign = "left";
-
-    }
-
-
-    // Jelliee details
-
-    const textX = 405;
-
-    ctx.fillStyle = "#ffffff";
-
-    ctx.font = "bold 16px Arial";
-
-    ctx.fillText("JELLIEE NAME", textX, 230);
-
-    ctx.font = "bold 31px Arial";
-
-    ctx.fillText(name.substring(0, 22), textX, 270);
-
-
-    ctx.font = "bold 16px Arial";
-
-    ctx.fillText("JELLIEE TITLE", textX, 325);
-
-    ctx.font = "22px Arial";
-
-    ctx.fillText(title.substring(0, 30), textX, 360);
-
-
-    ctx.font = "bold 16px Arial";
-
-    ctx.fillText("YOUR IDENTITY", textX, 415);
-
-    ctx.font = "19px Arial";
-
-    ctx.fillText(identity.substring(0, 30), textX, 450);
-
-
-    ctx.font = "bold 15px Arial";
-
-    ctx.fillText("JELLY TYPE", textX, 495);
-
-    ctx.font = "19px Arial";
-
-    ctx.fillText(
-        jellyResults[finalResultIndex].name,
-        textX,
-        525
-    );
-
-
-    // Fingerprint
-
-    drawFingerprint(790, 455, 115, 115);
-
-    ctx.fillStyle = "#f5eaff";
-
-    ctx.font = "bold 12px Arial";
-
-    ctx.textAlign = "center";
-
-    ctx.fillText("JELLIEE PRINT", 790, 580);
-
-    ctx.textAlign = "left";
-
-
-    // Bottom details
-
-    ctx.fillStyle = "#e7d8ff";
-
-    ctx.font = "bold 14px Arial";
-
-    ctx.fillText("BOOM THARATORN • JELLY REPUBLIC", 55, 575);
-
-
-    // Decorative seal
-
-    ctx.beginPath();
-
-    ctx.arc(920, 100, 30, 0, Math.PI * 2);
-
-    ctx.fillStyle = "#d8c5f3";
-
+  }
+}
+
+function roundedRect(x, y, width, height, radius, fill, stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+
+  if (fill) {
+    ctx.fillStyle = fill;
     ctx.fill();
+  }
 
-    ctx.fillStyle = "#503475";
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+}
 
+function drawImageCover(image, x, y, width, height) {
+  const imageRatio = image.width / image.height;
+  const boxRatio = width / height;
+
+  let sx = 0;
+  let sy = 0;
+  let sw = image.width;
+  let sh = image.height;
+
+  if (imageRatio > boxRatio) {
+    sw = image.height * boxRatio;
+    sx = (image.width - sw) / 2;
+  } else {
+    sh = image.width / boxRatio;
+    sy = (image.height - sh) / 2;
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, 20);
+  ctx.clip();
+  ctx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
+  ctx.restore();
+}
+
+function drawFingerprint(x, y) {
+  ctx.save();
+  ctx.strokeStyle = "rgba(111, 77, 151, 0.65)";
+  ctx.lineWidth = 3;
+
+  for (let i = 0; i < 10; i++) {
+    ctx.beginPath();
+
+    const width = 100 + i * 8;
+    const height = 125 + i * 8;
+
+    ctx.ellipse(
+      x,
+      y,
+      width / 2,
+      height / 2,
+      0,
+      0.2,
+      Math.PI * 1.85
+    );
+
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+function drawIdentityCard() {
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  const background = ctx.createLinearGradient(0, 0, W, H);
+  background.addColorStop(0, "#f9f2ff");
+  background.addColorStop(0.5, "#e9dcfa");
+  background.addColorStop(1, "#d5c1ee");
+
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer silver border
+  roundedRect(18, 18, W - 36, H - 36, 30, null, "#ffffff");
+  ctx.lineWidth = 8;
+  roundedRect(29, 29, W - 58, H - 58, 25, null, "#a98bc8");
+
+  // Header
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#563578";
+  ctx.font = "bold 43px Georgia";
+  ctx.fillText("JELLY REPUBLIC", W / 2, 100);
+
+  ctx.fillStyle = "#8a6aa9";
+  ctx.font = "bold 20px Poppins, sans-serif";
+  ctx.letterSpacing = "5px";
+  ctx.fillText("FAN-MADE IDENTITY CARD", W / 2, 140);
+  ctx.letterSpacing = "0px";
+
+  // Decorative line
+  ctx.strokeStyle = "#b69bcf";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(100, 170);
+  ctx.lineTo(1100, 170);
+  ctx.stroke();
+
+  // Boom photo
+  const image = uploadedImage ||
+    (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0
+      ? defaultBoomImage
+      : null);
+
+  roundedRect(75, 205, 390, 410, 25, "#ffffff", "#aa8bc9");
+
+  if (image) {
+    drawImageCover(image, 85, 215, 370, 390);
+  } else {
+    ctx.fillStyle = "#76539a";
+    ctx.font = "bold 30px Georgia";
     ctx.textAlign = "center";
+    ctx.fillText("BOOM", 270, 400);
+    ctx.font = "18px Poppins";
+    ctx.fillText("Add boom-hero.jpg", 270, 440);
+  }
 
-    ctx.font = "bold 23px Arial";
+  // Photo label
+  ctx.fillStyle = "#68478d";
+  ctx.font = "bold 17px Poppins";
+  ctx.textAlign = "center";
+  ctx.fillText("BOOM THARATORN", 270, 655);
 
-    ctx.fillText("J", 920, 108);
+  // Details
+  const x = 525;
+  const valueX = 525;
 
+  function drawDetail(label, value, y, maxWidth = 560) {
     ctx.textAlign = "left";
+    ctx.fillStyle = "#9476ad";
+    ctx.font = "bold 17px Poppins";
+    ctx.fillText(label, x, y);
 
+    ctx.fillStyle = "#42265f";
+    ctx.font = "bold 25px Poppins";
 
-    // Show card
+    let displayValue = String(value || "");
 
-    cardArea.style.display = "block";
-
-    cardArea.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-}
-
-
-// =====================================
-// FINGERPRINT DESIGN
-// =====================================
-
-function drawFingerprint(centerX, centerY, radiusX, radiusY) {
-
-    ctx.save();
-
-    ctx.translate(centerX, centerY);
-
-    ctx.strokeStyle = "#f0e4ff";
-
-    ctx.lineWidth = 2.5;
-
-    ctx.lineCap = "round";
-
-
-    for (let i = 0; i < 15; i++) {
-
-        const rx = radiusX - i * 5;
-
-        const ry = radiusY - i * 5;
-
-        if (rx <= 5 || ry <= 5) {
-            continue;
-        }
-
-        ctx.beginPath();
-
-        ctx.ellipse(
-            0,
-            0,
-            rx,
-            ry,
-            0,
-            0.15,
-            Math.PI * 1.85
-        );
-
-        ctx.stroke();
-
+    while (
+      ctx.measureText(displayValue).width > maxWidth &&
+      displayValue.length > 4
+    ) {
+      displayValue = displayValue.slice(0, -1);
     }
 
-
-    for (let i = 0; i < 7; i++) {
-
-        ctx.beginPath();
-
-        ctx.ellipse(
-            0,
-            0,
-            35 - i * 3,
-            48 - i * 4,
-            0.2,
-            0,
-            Math.PI * 1.8
-        );
-
-        ctx.stroke();
-
+    if (displayValue !== value) {
+      displayValue = displayValue.slice(0, -3) + "...";
     }
 
+    ctx.fillText(displayValue, valueX, y + 34);
+  }
 
-    ctx.beginPath();
+  drawDetail("JELLIEE NAME", jellyName.value.trim().toUpperCase(), 235);
+  drawDetail("JELLIEE TITLE", jellyTitle.value, 325);
+  drawDetail("MEMBER ID", "JR-" + memberNumber, 415);
+  drawDetail("OCCUPATION", jellyIdentity.value, 505, 570);
 
-    ctx.moveTo(-65, 10);
+  // Loyalty status
+  ctx.fillStyle = "#9476ad";
+  ctx.font = "bold 17px Poppins";
+  ctx.fillText("LOYALTY STATUS", x, 595);
 
-    ctx.bezierCurveTo(
-        -85, -30,
-        -40, -95,
-        0, -85
-    );
+  ctx.fillStyle = "#68478d";
+  ctx.font = "bold 24px Georgia";
+  ctx.fillText("FOREVER A JELLIEE", x, 630);
 
-    ctx.stroke();
+  // Fingerprint
+  drawFingerprint(1015, 490);
 
+  ctx.fillStyle = "#8765a8";
+  ctx.textAlign = "center";
+  ctx.font = "bold 13px Poppins";
+  ctx.fillText("IDENTITY PRINT", 1015, 605);
 
-    ctx.beginPath();
+  // Boom banner
+  roundedRect(75, 690, 1050, 65, 18, "#634087", null);
 
-    ctx.moveTo(65, 15);
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 34px Georgia";
+  ctx.fillText("BOOM THARATORN — THAILAND", W / 2, 733);
 
-    ctx.bezierCurveTo(
-        85, -20,
-        45, -90,
-        5, -85
-    );
-
-    ctx.stroke();
-
-
-    ctx.restore();
-
+  // Footer
+  ctx.fillStyle = "#72518f";
+  ctx.font = "17px Poppins";
+  ctx.fillText("🪼   JELLY REPUBLIC   💜   JELLIES FOREVER   🪼", W / 2, 785);
 }
 
+function downloadCard() {
+  const link = document.createElement("a");
 
-// =====================================
-// DOWNLOAD IDENTITY CARD
-// =====================================
+  const safeName = jellyName.value
+    .trim()
+    .replace(/[^a-z0-9]/gi, "_");
 
-downloadCardButton.addEventListener("click", function() {
+  link.download = `${safeName}_Jelly_Identity_Card.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
 
-    const link = document.createElement("a");
+function restartQuiz() {
+  currentQuestion = 0;
+  scores = Array(7).fill(0);
+  selectedType = null;
+  uploadedImage = null;
 
-    link.download = "My-Jelliee-Identity-Card.png";
+  jellyName.value = "";
+  jellyPhotoReset();
 
-    link.href = identityCanvas.toDataURL("image/png");
+  cardArea.hidden = true;
+  cardBuilder.hidden = true;
+  resultArea.hidden = true;
+  quizArea.hidden = true;
+  introArea.hidden = false;
 
-    link.click();
+  memberNumber = Math.floor(1000 + Math.random() * 9000);
+}
 
-});
-
-
-// =====================================
-// PLAY AGAIN
-// =====================================
-
-restartButton.addEventListener("click", function() {
-
-    currentQuestion = 0;
-
-    scores = [0, 0, 0, 0, 0, 0, 0];
-
-    selectedAnswer = null;
-
-    jellyName.value = "";
-
-    jellyTitle.value = "";
-
-    jellyIdentity.selectedIndex = 0;
-
-    boomPhoto.value = "";
-
-    cardArea.style.display = "none";
-
-    resultArea.style.display = "none";
-
-    quizArea.style.display = "block";
-
-    showQuestion();
-
-});
+function jellyPhotoReset() {
+  boomPhoto.value = "";
+}
