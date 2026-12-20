@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -6,6 +7,7 @@
 
 body {
     min-height: 100vh;
+
     background:
         radial-gradient(circle at top left, #e8d9ff, transparent 45%),
         linear-gradient(135deg, #f1eaff, #d9c5ff, #eee5ff);
@@ -24,17 +26,16 @@ body {
     width: 100%;
     max-width: 550px;
 
-    background: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.94);
 
     border: 2px solid #e0d0ff;
-
     border-radius: 28px;
 
     padding: 30px 22px;
 
     text-align: center;
 
-    box-shadow: 0 12px 35px rgba(93, 57, 145, 0.15);
+    box-shadow: 0 12px 35px rgba(93,57,145,0.15);
 }
 
 .sparkle {
@@ -128,10 +129,15 @@ button:disabled {
 #answerButtons button {
     width: 100%;
     margin: 0;
+
     background: #eee6fa;
     color: #64478f;
+
     border: 2px solid transparent;
+    border-radius: 15px;
+
     padding: 15px;
+
     font-size: 14px;
     line-height: 1.4;
 }
@@ -155,8 +161,10 @@ button:disabled {
 
 .card-builder {
     background: #f5efff;
+
     border: 1px solid #ddccf5;
     border-radius: 22px;
+
     padding: 22px 15px;
     margin-top: 30px;
 }
@@ -168,8 +176,10 @@ button:disabled {
 label {
     display: block;
     text-align: left;
+
     font-weight: bold;
     color: #705198;
+
     margin: 18px 0 8px;
     font-size: 14px;
 }
@@ -177,11 +187,15 @@ label {
 input,
 select {
     width: 100%;
+
     padding: 13px;
+
     border: 1px solid #cbb6e9;
     border-radius: 12px;
+
     background: white;
     color: #543d77;
+
     font-size: 14px;
     outline: none;
 }
@@ -189,6 +203,12 @@ select {
 input:focus,
 select:focus {
     border: 2px solid #a783dc;
+}
+
+input[readonly] {
+    background: #eee7f8;
+    color: #7651ae;
+    font-weight: bold;
 }
 
 input[type="file"] {
@@ -206,9 +226,13 @@ input[type="file"] {
 #identityCanvas {
     width: 100%;
     height: auto;
+
     display: block;
+
     border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(73, 47, 111, 0.25);
+
+    box-shadow: 0 8px 25px rgba(73,47,111,0.25);
+
     margin-top: 15px;
 }
 
