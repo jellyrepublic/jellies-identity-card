@@ -210,7 +210,7 @@ const jellyIdentity = document.getElementById("jellyIdentity");
 const boomPhoto = document.getElementById("boomPhoto");
 
 const canvas = document.getElementById("identityCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 
 
 // =====================================
@@ -230,6 +230,8 @@ let memberNumber = Math.floor(1000 + Math.random() * 9000);
 
 // =====================================
 // DEFAULT BOOM PHOTO
+// Keep boom-hero.jpg in the same
+// folder as index.html and script.js.
 // =====================================
 
 const defaultBoomImage = new Image();
@@ -241,29 +243,29 @@ defaultBoomImage.src = "boom-hero.jpg";
 // BUTTON EVENTS
 // =====================================
 
-startButton.addEventListener("click", startQuiz);
+function addButtonEvent(element, callback) {
+    if (element) {
+        element.addEventListener("click", callback);
+    }
+}
 
-nextButton.addEventListener("click", nextQuestion);
+addButtonEvent(startButton, startQuiz);
+addButtonEvent(nextButton, nextQuestion);
+addButtonEvent(identityButton, openCardBuilder);
+addButtonEvent(generateCardButton, generateCard);
+addButtonEvent(downloadCardButton, downloadCard);
+addButtonEvent(restartButton, restartQuiz);
+addButtonEvent(restartFromCardButton, restartQuiz);
 
-identityButton.addEventListener("click", openCardBuilder);
-
-generateCardButton.addEventListener("click", generateCard);
-
-downloadCardButton.addEventListener("click", downloadCard);
-
-restartButton.addEventListener("click", restartQuiz);
-
-backToResultButton.addEventListener("click", function() {
+addButtonEvent(backToResultButton, function() {
     cardBuilder.hidden = true;
     resultArea.hidden = false;
 });
 
-editCardButton.addEventListener("click", function() {
+addButtonEvent(editCardButton, function() {
     cardArea.hidden = true;
     cardBuilder.hidden = false;
 });
-
-restartFromCardButton.addEventListener("click", restartQuiz);
 
 
 // =====================================
@@ -286,7 +288,6 @@ function startQuiz() {
     quizArea.hidden = false;
 
     showQuestion();
-
 }
 
 
@@ -337,18 +338,15 @@ function showQuestion() {
             selectedType = question.types[index];
 
             nextButton.disabled = false;
-
         });
 
         answerButtons.appendChild(button);
-
     });
 
     nextButton.textContent =
         currentQuestion === questions.length - 1
             ? "See My Result 💜"
             : "Next Question";
-
 }
 
 
@@ -373,9 +371,7 @@ function nextQuestion() {
     } else {
 
         showResult();
-
     }
-
 }
 
 
@@ -398,7 +394,6 @@ function showResult() {
         if (score === highestScore) {
             winners.push(index);
         }
-
     });
 
     finalResultIndex = winners[
@@ -414,7 +409,6 @@ function showResult() {
     progressBar.style.width = "100%";
 
     progressLabel.textContent = "100% completed";
-
 }
 
 
@@ -434,7 +428,6 @@ function openCardBuilder() {
 
     jellyTitle.value =
         jellyResults[finalResultIndex].title;
-
 }
 
 
@@ -453,7 +446,11 @@ function generateCard() {
         jellyName.focus();
 
         return;
+    }
 
+    if (!canvas || !ctx) {
+        alert("The identity card canvas could not be found.");
+        return;
     }
 
     jellyTitle.value =
@@ -474,17 +471,14 @@ function generateCard() {
                 uploadedImage = image;
 
                 showGeneratedCard();
-
             };
 
             image.onerror = function() {
 
                 alert("This picture could not be opened. Please try another image.");
-
             };
 
             image.src = event.target.result;
-
         };
 
         reader.onerror = function() {
@@ -509,17 +503,16 @@ function generateCard() {
             defaultBoomImage.onload = showGeneratedCard;
 
             defaultBoomImage.onerror = function() {
-
                 showGeneratedCard();
-
             };
-
         }
-
     }
-
 }
 
+
+// =====================================
+// SHOW GENERATED CARD
+// =====================================
 
 function showGeneratedCard() {
 
@@ -533,36 +526,46 @@ function showGeneratedCard() {
         behavior: "smooth",
         block: "start"
     });
-
 }
 
 
 // =====================================
 // DRAW ROUNDED RECTANGLE
+// Compatible with older browsers
 // =====================================
 
 function roundedRect(x, y, width, height, radius, fill, stroke) {
 
     ctx.beginPath();
 
-    ctx.roundRect(x, y, width, height, radius);
+    if (typeof ctx.roundRect === "function") {
+
+        ctx.roundRect(x, y, width, height, radius);
+
+    } else {
+
+        const r = Math.min(radius, width / 2, height / 2);
+
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + width - r, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+        ctx.lineTo(x + width, y + height - r);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+        ctx.lineTo(x + r, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+    }
 
     if (fill) {
-
         ctx.fillStyle = fill;
-
         ctx.fill();
-
     }
 
     if (stroke) {
-
         ctx.strokeStyle = stroke;
-
         ctx.stroke();
-
     }
-
 }
 
 
@@ -592,14 +595,13 @@ function drawImageCover(image, x, y, width, height) {
         sh = image.width / boxRatio;
 
         sy = (image.height - sh) / 2;
-
     }
 
     ctx.save();
 
     ctx.beginPath();
 
-    ctx.roundRect(x, y, width, height, 15);
+    roundedRectPath(x, y, width, height, 15);
 
     ctx.clip();
 
@@ -616,7 +618,37 @@ function drawImageCover(image, x, y, width, height) {
     );
 
     ctx.restore();
+}
 
+
+// =====================================
+// ROUNDED PATH FOR IMAGE CLIPPING
+// =====================================
+
+function roundedRectPath(x, y, width, height, radius) {
+
+    ctx.beginPath();
+
+    if (typeof ctx.roundRect === "function") {
+
+        ctx.roundRect(x, y, width, height, radius);
+
+    } else {
+
+        const r = Math.min(radius, width / 2, height / 2);
+
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + width - r, y);
+        ctx.quadraticCurveTo(x + width, y, x + width - r, y + r);
+        ctx.lineTo(x + width, y + height - r);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+        ctx.lineTo(x + r, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+    }
+
+    ctx.closePath();
 }
 
 
@@ -638,11 +670,9 @@ function fitText(text, x, y, maxWidth, fontSize, fontFamily) {
         size--;
 
         ctx.font = "bold " + size + "px " + fontFamily;
-
     }
 
     ctx.fillText(text, x, y);
-
 }
 
 
@@ -692,7 +722,6 @@ function drawFingerprint(centerX, centerY, size) {
         );
 
         ctx.stroke();
-
     }
 
 
@@ -717,7 +746,6 @@ function drawFingerprint(centerX, centerY, size) {
         );
 
         ctx.stroke();
-
     }
 
 
@@ -743,11 +771,50 @@ function drawFingerprint(centerX, centerY, size) {
         );
 
         ctx.stroke();
-
     });
 
     ctx.restore();
+}
 
+
+// =====================================
+// DRAW DETAIL ON IDENTITY CARD
+// =====================================
+
+function drawDetail(label, value, x, y, maxWidth) {
+
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#9879b5";
+
+    ctx.font = "bold 17px Arial";
+
+    ctx.fillText(label.toUpperCase(), x, y);
+
+    ctx.fillStyle = "#4f326e";
+
+    ctx.font = "bold 25px Arial";
+
+    fitText(
+        String(value || "JELLY"),
+        x,
+        y + 38,
+        maxWidth,
+        25,
+        "Arial"
+    );
+
+    ctx.strokeStyle = "#c4acd9";
+
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+
+    ctx.moveTo(x, y + 53);
+
+    ctx.lineTo(x + maxWidth, y + 53);
+
+    ctx.stroke();
 }
 
 
@@ -758,7 +825,6 @@ function drawFingerprint(centerX, centerY, size) {
 function drawIdentityCard() {
 
     const W = canvas.width;
-
     const H = canvas.height;
 
     ctx.clearRect(0, 0, W, H);
@@ -769,9 +835,7 @@ function drawIdentityCard() {
     const background = ctx.createLinearGradient(0, 0, W, H);
 
     background.addColorStop(0, "#f9f2ff");
-
     background.addColorStop(0.5, "#eadcf9");
-
     background.addColorStop(1, "#d7c2ef");
 
     ctx.fillStyle = background;
@@ -790,9 +854,7 @@ function drawIdentityCard() {
         for (let y = 55; y < H; y += 100) {
 
             ctx.fillText("✦", x, y);
-
         }
-
     }
 
 
@@ -808,153 +870,4 @@ function drawIdentityCard() {
     ctx.lineWidth = 4;
 
     roundedRect(
-        30, 30, W - 60, H - 60,
-        23, null, "#a98bc8"
-    );
-
-    ctx.lineWidth = 2;
-
-    roundedRect(
-        42, 42, W - 84, H - 84,
-        19, null, "#ffffff"
-    );
-
-
-    // Header
-
-    ctx.textAlign = "center";
-
-    ctx.fillStyle = "#563578";
-
-    ctx.font = "bold 48px Georgia";
-
-    ctx.fillText("JELLY REPUBLIC", W / 2, 105);
-
-    ctx.fillStyle = "#80629e";
-
-    ctx.font = "bold 20px Georgia";
-
-    ctx.fillText("JELLIEE IDENTITY CARD", W / 2, 145);
-
-    ctx.font = "15px Georgia";
-
-    ctx.fillText("FAN-MADE COLLECTOR CARD", W / 2, 173);
-
-
-    // Header divider
-
-    ctx.strokeStyle = "#b69bcf";
-
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-
-    ctx.moveTo(75, 190);
-
-    ctx.lineTo(1125, 190);
-
-    ctx.stroke();
-
-
-    // Boom photo frame
-
-    const photoX = 75;
-    const photoY = 220;
-    const photoW = 350;
-    const photoH = 395;
-
-    roundedRect(
-        photoX - 10,
-        photoY - 10,
-        photoW + 20,
-        photoH + 20,
-        15,
-        "#ffffff",
-        "#a98bc8"
-    );
-
-
-    // Display uploaded or default image
-
-    const image = uploadedImage ||
-        (
-            defaultBoomImage.complete &&
-            defaultBoomImage.naturalWidth > 0
-                ? defaultBoomImage
-                : null
-        );
-
-    if (image) {
-
-        drawImageCover(
-            image,
-            photoX,
-            photoY,
-            photoW,
-            photoH
-        );
-
-    } else {
-
-        ctx.fillStyle = "#d9c6ef";
-
-        ctx.fillRect(
-            photoX,
-            photoY,
-            photoW,
-            photoH
-        );
-
-        ctx.fillStyle = "#65468e";
-
-        ctx.textAlign = "center";
-
-        ctx.font = "bold 42px Georgia";
-
-        ctx.fillText(
-            "BOOM",
-            photoX + photoW / 2,
-            photoY + 180
-        );
-
-        ctx.font = "24px Georgia";
-
-        ctx.fillText(
-            "THARATORN",
-            photoX + photoW / 2,
-            photoY + 225
-        );
-
-        ctx.font = "18px Georgia";
-
-        ctx.fillText(
-            "YOUR FAVOURITE JELLY",
-            photoX + photoW / 2,
-            photoY + 270
-        );
-
-    }
-
-
-    // Photo caption
-
-    ctx.textAlign = "center";
-
-    ctx.fillStyle = "#68478d";
-
-    ctx.font = "bold 18px Georgia";
-
-    ctx.fillText(
-        "BOOM THARATORN",
-        photoX + photoW / 2,
-        645
-    );
-
-
-    // Member details
-
-    const textX = 475;
-
-    const maxTextWidth = 470;
-
-    function drawDetail(label, value,
+        30, 30, W - 60, H - 60
