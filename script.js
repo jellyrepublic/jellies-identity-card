@@ -1,4 +1,8 @@
 
+// =====================================
+// 12 BOOM-RELATED QUESTIONS
+// =====================================
+
 const questions = [
   {
     question: "Boom suddenly uploads a new picture. What's your reaction?",
@@ -122,7 +126,11 @@ const questions = [
   }
 ];
 
-// Seven Jelly personalities — no fruit names!
+
+// =====================================
+// SEVEN JELLY PERSONALITIES
+// =====================================
+
 const jellyResults = [
   {
     name: "The Sweetheart",
@@ -161,22 +169,34 @@ const jellyResults = [
   }
 ];
 
+
+// =====================================
+// HTML ELEMENTS
+// =====================================
+
 const introArea = document.getElementById("introArea");
 const quizArea = document.getElementById("quizArea");
 const resultArea = document.getElementById("resultArea");
+
 const cardBuilder = document.getElementById("cardBuilder");
 const cardArea = document.getElementById("cardArea");
 
 const startButton = document.getElementById("startButton");
 const nextButton = document.getElementById("nextButton");
+
 const identityButton = document.getElementById("identityButton");
 const generateCardButton = document.getElementById("generateCardButton");
 const downloadCardButton = document.getElementById("downloadCardButton");
-const restartButton = document.getElementById("restartButton");
 
-const questionNumber = document.getElementById("questionNumber");
+const restartButton = document.getElementById("restartButton");
+const backToResultButton = document.getElementById("backToResultButton");
+const editCardButton = document.getElementById("editCardButton");
+const restartFromCardButton = document.getElementById("restartFromCardButton");
+
+const questionNumber = document.getElementById("questionCounter");
 const progressLabel = document.getElementById("progressLabel");
 const progressBar = document.getElementById("progressBar");
+
 const questionText = document.getElementById("questionText");
 const answerButtons = document.getElementById("answerButtons");
 
@@ -186,403 +206,755 @@ const resultDescription = document.getElementById("resultDescription");
 const jellyName = document.getElementById("jellyName");
 const jellyTitle = document.getElementById("jellyTitle");
 const jellyIdentity = document.getElementById("jellyIdentity");
+
 const boomPhoto = document.getElementById("boomPhoto");
 
 const canvas = document.getElementById("identityCanvas");
 const ctx = canvas.getContext("2d");
 
+
+// =====================================
+// QUIZ VARIABLES
+// =====================================
+
 let currentQuestion = 0;
 let selectedType = null;
+
 let scores = Array(7).fill(0);
+
 let finalResultIndex = 0;
 let uploadedImage = null;
+
 let memberNumber = Math.floor(1000 + Math.random() * 9000);
 
+
+// =====================================
+// DEFAULT BOOM PHOTO
+// =====================================
+
 const defaultBoomImage = new Image();
+
 defaultBoomImage.src = "boom-hero.jpg";
 
+
+// =====================================
+// BUTTON EVENTS
+// =====================================
+
 startButton.addEventListener("click", startQuiz);
+
 nextButton.addEventListener("click", nextQuestion);
+
 identityButton.addEventListener("click", openCardBuilder);
+
 generateCardButton.addEventListener("click", generateCard);
+
 downloadCardButton.addEventListener("click", downloadCard);
+
 restartButton.addEventListener("click", restartQuiz);
 
+backToResultButton.addEventListener("click", function() {
+    cardBuilder.hidden = true;
+    resultArea.hidden = false;
+});
+
+editCardButton.addEventListener("click", function() {
+    cardArea.hidden = true;
+    cardBuilder.hidden = false;
+});
+
+restartFromCardButton.addEventListener("click", restartQuiz);
+
+
+// =====================================
+// START QUIZ
+// =====================================
+
 function startQuiz() {
-  currentQuestion = 0;
-  scores = Array(7).fill(0);
 
-  introArea.hidden = true;
-  resultArea.hidden = true;
-  quizArea.hidden = false;
+    currentQuestion = 0;
 
-  showQuestion();
+    scores = Array(7).fill(0);
+
+    selectedType = null;
+
+    introArea.hidden = true;
+    resultArea.hidden = true;
+    cardBuilder.hidden = true;
+    cardArea.hidden = true;
+
+    quizArea.hidden = false;
+
+    showQuestion();
+
 }
+
+
+// =====================================
+// SHOW QUESTIONS
+// =====================================
 
 function showQuestion() {
-  const question = questions[currentQuestion];
 
-  selectedType = null;
-  nextButton.disabled = true;
+    const question = questions[currentQuestion];
 
-  questionNumber.textContent =
-    `QUESTION ${currentQuestion + 1} / ${questions.length}`;
+    selectedType = null;
 
-  const progress = (currentQuestion / questions.length) * 100;
-  progressBar.style.width = progress + "%";
-  progressLabel.textContent = Math.round(progress) + "% completed";
+    nextButton.disabled = true;
 
-  questionText.textContent = question.question;
-  answerButtons.innerHTML = "";
+    questionNumber.textContent =
+        "QUESTION " + (currentQuestion + 1) +
+        " / " + questions.length;
 
-  question.answers.forEach((answer, index) => {
-    const button = document.createElement("button");
+    const progress =
+        (currentQuestion / questions.length) * 100;
 
-    button.className = "answer-button";
-    button.textContent = answer;
+    progressBar.style.width = progress + "%";
 
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".answer-button").forEach(btn => {
-        btn.classList.remove("selected");
-      });
+    progressLabel.textContent =
+        Math.round(progress) + "% completed";
 
-      button.classList.add("selected");
-      selectedType = question.types[index];
-      nextButton.disabled = false;
+    questionText.textContent = question.question;
+
+    answerButtons.innerHTML = "";
+
+    question.answers.forEach(function(answer, index) {
+
+        const button = document.createElement("button");
+
+        button.className = "answer-button";
+
+        button.textContent = answer;
+
+        button.addEventListener("click", function() {
+
+            document.querySelectorAll(".answer-button").forEach(function(btn) {
+                btn.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+
+            selectedType = question.types[index];
+
+            nextButton.disabled = false;
+
+        });
+
+        answerButtons.appendChild(button);
+
     });
 
-    answerButtons.appendChild(button);
-  });
+    nextButton.textContent =
+        currentQuestion === questions.length - 1
+            ? "See My Result 💜"
+            : "Next Question";
 
-  nextButton.textContent =
-    currentQuestion === questions.length - 1
-      ? "See My Result 💜"
-      : "Next Question";
 }
+
+
+// =====================================
+// NEXT QUESTION
+// =====================================
 
 function nextQuestion() {
-  if (selectedType === null) return;
 
-  scores[selectedType]++;
+    if (selectedType === null) {
+        return;
+    }
 
-  currentQuestion++;
+    scores[selectedType]++;
 
-  if (currentQuestion < questions.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
 }
+
+
+// =====================================
+// SHOW RESULT
+// =====================================
 
 function showResult() {
-  quizArea.hidden = true;
-  resultArea.hidden = false;
 
-  const highestScore = Math.max(...scores);
-  const winners = [];
+    quizArea.hidden = true;
 
-  scores.forEach((score, index) => {
-    if (score === highestScore) {
-      winners.push(index);
-    }
-  });
+    resultArea.hidden = false;
 
-  finalResultIndex = winners[
-    Math.floor(Math.random() * winners.length)
-  ];
+    const highestScore = Math.max(...scores);
 
-  const result = jellyResults[finalResultIndex];
+    const winners = [];
 
-  resultName.textContent = result.name;
-  resultDescription.textContent = result.description;
+    scores.forEach(function(score, index) {
 
-  progressBar.style.width = "100%";
-  progressLabel.textContent = "100% completed";
+        if (score === highestScore) {
+            winners.push(index);
+        }
+
+    });
+
+    finalResultIndex = winners[
+        Math.floor(Math.random() * winners.length)
+    ];
+
+    const result = jellyResults[finalResultIndex];
+
+    resultName.textContent = result.name;
+
+    resultDescription.textContent = result.description;
+
+    progressBar.style.width = "100%";
+
+    progressLabel.textContent = "100% completed";
+
 }
+
+
+// =====================================
+// OPEN CARD BUILDER
+// =====================================
 
 function openCardBuilder() {
-  resultArea.hidden = true;
-  cardBuilder.hidden = false;
 
-  jellyTitle.value = jellyResults[finalResultIndex].title;
+    resultArea.hidden = true;
+
+    cardBuilder.hidden = false;
+
+    cardArea.hidden = true;
+
+    // Automatically assign Jelliee Title
+
+    jellyTitle.value =
+        jellyResults[finalResultIndex].title;
+
 }
+
+
+// =====================================
+// GENERATE CARD
+// =====================================
 
 function generateCard() {
-  const name = jellyName.value.trim();
 
-  if (!name) {
-    alert("Please enter your Jelliee name first! 💜");
-    jellyName.focus();
-    return;
-  }
+    const name = jellyName.value.trim();
 
-  cardBuilder.hidden = true;
-  cardArea.hidden = false;
+    if (name === "") {
 
-  const file = boomPhoto.files[0];
+        alert("Please enter your Jelliee Name first! 💜");
 
-  if (file) {
-    const reader = new FileReader();
+        jellyName.focus();
 
-    reader.onload = function(event) {
-      const image = new Image();
+        return;
 
-      image.onload = function() {
-        uploadedImage = image;
-        drawIdentityCard();
-      };
-
-      image.onerror = function() {
-        alert("This picture could not be opened. Using the default photo instead.");
-        uploadedImage = null;
-        drawIdentityCard();
-      };
-
-      image.src = event.target.result;
-    };
-
-    reader.readAsDataURL(file);
-  } else {
-    uploadedImage = null;
-
-    if (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0) {
-      drawIdentityCard();
-    } else {
-      defaultBoomImage.onload = drawIdentityCard;
-      defaultBoomImage.onerror = function() {
-        drawIdentityCard();
-      };
     }
-  }
+
+    jellyTitle.value =
+        jellyResults[finalResultIndex].title;
+
+    const file = boomPhoto.files[0];
+
+    if (file) {
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            const image = new Image();
+
+            image.onload = function() {
+
+                uploadedImage = image;
+
+                showGeneratedCard();
+
+            };
+
+            image.onerror = function() {
+
+                alert("This picture could not be opened. Please try another image.");
+
+            };
+
+            image.src = event.target.result;
+
+        };
+
+        reader.onerror = function() {
+            alert("Could not read this image. Please try again.");
+        };
+
+        reader.readAsDataURL(file);
+
+    } else {
+
+        uploadedImage = null;
+
+        if (
+            defaultBoomImage.complete &&
+            defaultBoomImage.naturalWidth > 0
+        ) {
+
+            showGeneratedCard();
+
+        } else {
+
+            defaultBoomImage.onload = showGeneratedCard;
+
+            defaultBoomImage.onerror = function() {
+
+                showGeneratedCard();
+
+            };
+
+        }
+
+    }
+
 }
+
+
+function showGeneratedCard() {
+
+    drawIdentityCard();
+
+    cardBuilder.hidden = true;
+
+    cardArea.hidden = false;
+
+    cardArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+// =====================================
+// DRAW ROUNDED RECTANGLE
+// =====================================
 
 function roundedRect(x, y, width, height, radius, fill, stroke) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
 
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
-}
-
-function drawImageCover(image, x, y, width, height) {
-  const imageRatio = image.width / image.height;
-  const boxRatio = width / height;
-
-  let sx = 0;
-  let sy = 0;
-  let sw = image.width;
-  let sh = image.height;
-
-  if (imageRatio > boxRatio) {
-    sw = image.height * boxRatio;
-    sx = (image.width - sw) / 2;
-  } else {
-    sh = image.width / boxRatio;
-    sy = (image.height - sh) / 2;
-  }
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(x, y, width, height, 20);
-  ctx.clip();
-  ctx.drawImage(image, sx, sy, sw, sh, x, y, width, height);
-  ctx.restore();
-}
-
-function drawFingerprint(x, y) {
-  ctx.save();
-  ctx.strokeStyle = "rgba(111, 77, 151, 0.65)";
-  ctx.lineWidth = 3;
-
-  for (let i = 0; i < 10; i++) {
     ctx.beginPath();
 
-    const width = 100 + i * 8;
-    const height = 125 + i * 8;
+    ctx.roundRect(x, y, width, height, radius);
 
-    ctx.ellipse(
-      x,
-      y,
-      width / 2,
-      height / 2,
-      0,
-      0.2,
-      Math.PI * 1.85
+    if (fill) {
+
+        ctx.fillStyle = fill;
+
+        ctx.fill();
+
+    }
+
+    if (stroke) {
+
+        ctx.strokeStyle = stroke;
+
+        ctx.stroke();
+
+    }
+
+}
+
+
+// =====================================
+// DRAW IMAGE WITH COVER FIT
+// =====================================
+
+function drawImageCover(image, x, y, width, height) {
+
+    const imageRatio = image.width / image.height;
+
+    const boxRatio = width / height;
+
+    let sx = 0;
+    let sy = 0;
+    let sw = image.width;
+    let sh = image.height;
+
+    if (imageRatio > boxRatio) {
+
+        sw = image.height * boxRatio;
+
+        sx = (image.width - sw) / 2;
+
+    } else {
+
+        sh = image.width / boxRatio;
+
+        sy = (image.height - sh) / 2;
+
+    }
+
+    ctx.save();
+
+    ctx.beginPath();
+
+    ctx.roundRect(x, y, width, height, 15);
+
+    ctx.clip();
+
+    ctx.drawImage(
+        image,
+        sx,
+        sy,
+        sw,
+        sh,
+        x,
+        y,
+        width,
+        height
     );
 
-    ctx.stroke();
-  }
+    ctx.restore();
 
-  ctx.restore();
 }
 
-function drawIdentityCard() {
-  const W = canvas.width;
-  const H = canvas.height;
 
-  ctx.clearRect(0, 0, W, H);
+// =====================================
+// FIT LONG TEXT INSIDE CARD
+// =====================================
 
-  // Background
-  const background = ctx.createLinearGradient(0, 0, W, H);
-  background.addColorStop(0, "#f9f2ff");
-  background.addColorStop(0.5, "#e9dcfa");
-  background.addColorStop(1, "#d5c1ee");
+function fitText(text, x, y, maxWidth, fontSize, fontFamily) {
 
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, W, H);
+    let size = fontSize;
 
-  // Outer silver border
-  roundedRect(18, 18, W - 36, H - 36, 30, null, "#ffffff");
-  ctx.lineWidth = 8;
-  roundedRect(29, 29, W - 58, H - 58, 25, null, "#a98bc8");
-
-  // Header
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#563578";
-  ctx.font = "bold 43px Georgia";
-  ctx.fillText("JELLY REPUBLIC", W / 2, 100);
-
-  ctx.fillStyle = "#8a6aa9";
-  ctx.font = "bold 20px Poppins, sans-serif";
-  ctx.letterSpacing = "5px";
-  ctx.fillText("FAN-MADE IDENTITY CARD", W / 2, 140);
-  ctx.letterSpacing = "0px";
-
-  // Decorative line
-  ctx.strokeStyle = "#b69bcf";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(100, 170);
-  ctx.lineTo(1100, 170);
-  ctx.stroke();
-
-  // Boom photo
-  const image = uploadedImage ||
-    (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0
-      ? defaultBoomImage
-      : null);
-
-  roundedRect(75, 205, 390, 410, 25, "#ffffff", "#aa8bc9");
-
-  if (image) {
-    drawImageCover(image, 85, 215, 370, 390);
-  } else {
-    ctx.fillStyle = "#76539a";
-    ctx.font = "bold 30px Georgia";
-    ctx.textAlign = "center";
-    ctx.fillText("BOOM", 270, 400);
-    ctx.font = "18px Poppins";
-    ctx.fillText("Add boom-hero.jpg", 270, 440);
-  }
-
-  // Photo label
-  ctx.fillStyle = "#68478d";
-  ctx.font = "bold 17px Poppins";
-  ctx.textAlign = "center";
-  ctx.fillText("BOOM THARATORN", 270, 655);
-
-  // Details
-  const x = 525;
-  const valueX = 525;
-
-  function drawDetail(label, value, y, maxWidth = 560) {
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#9476ad";
-    ctx.font = "bold 17px Poppins";
-    ctx.fillText(label, x, y);
-
-    ctx.fillStyle = "#42265f";
-    ctx.font = "bold 25px Poppins";
-
-    let displayValue = String(value || "");
+    ctx.font = "bold " + size + "px " + fontFamily;
 
     while (
-      ctx.measureText(displayValue).width > maxWidth &&
-      displayValue.length > 4
+        ctx.measureText(text).width > maxWidth &&
+        size > 13
     ) {
-      displayValue = displayValue.slice(0, -1);
+
+        size--;
+
+        ctx.font = "bold " + size + "px " + fontFamily;
+
     }
 
-    if (displayValue !== value) {
-      displayValue = displayValue.slice(0, -3) + "...";
+    ctx.fillText(text, x, y);
+
+}
+
+
+// =====================================
+// REALISTIC DECORATIVE FINGERPRINT
+// =====================================
+
+function drawFingerprint(centerX, centerY, size) {
+
+    ctx.save();
+
+    ctx.translate(centerX, centerY);
+
+    ctx.strokeStyle = "#77549a";
+
+    ctx.lineWidth = 2.5;
+
+    ctx.lineCap = "round";
+
+    ctx.lineJoin = "round";
+
+
+    // Main fingerprint ridges
+
+    for (let i = 0; i < 13; i++) {
+
+        const scale = 1 - i * 0.065;
+
+        if (scale < 0.22) {
+            continue;
+        }
+
+        const rx = size * 0.62 * scale;
+
+        const ry = size * 0.82 * scale;
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            0,
+            0,
+            rx,
+            ry,
+            0,
+            Math.PI * 0.12,
+            Math.PI * 1.88
+        );
+
+        ctx.stroke();
+
     }
 
-    ctx.fillText(displayValue, valueX, y + 34);
-  }
 
-  drawDetail("JELLIEE NAME", jellyName.value.trim().toUpperCase(), 235);
-  drawDetail("JELLIEE TITLE", jellyTitle.value, 325);
-  drawDetail("MEMBER ID", "JR-" + memberNumber, 415);
-  drawDetail("OCCUPATION", jellyIdentity.value, 505, 570);
+    // Central fingerprint whorl
 
-  // Loyalty status
-  ctx.fillStyle = "#9476ad";
-  ctx.font = "bold 17px Poppins";
-  ctx.fillText("LOYALTY STATUS", x, 595);
+    for (let i = 0; i < 6; i++) {
 
-  ctx.fillStyle = "#68478d";
-  ctx.font = "bold 24px Georgia";
-  ctx.fillText("FOREVER A JELLIEE", x, 630);
+        const rx = size * (0.28 - i * 0.032);
 
-  // Fingerprint
-  drawFingerprint(1015, 490);
+        const ry = size * (0.40 - i * 0.045);
 
-  ctx.fillStyle = "#8765a8";
-  ctx.textAlign = "center";
-  ctx.font = "bold 13px Poppins";
-  ctx.fillText("IDENTITY PRINT", 1015, 605);
+        ctx.beginPath();
 
-  // Boom banner
-  roundedRect(75, 690, 1050, 65, 18, "#634087", null);
+        ctx.ellipse(
+            0,
+            -size * 0.04,
+            rx,
+            ry,
+            0.15,
+            0,
+            Math.PI * 1.8
+        );
 
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.font = "bold 34px Georgia";
-  ctx.fillText("BOOM THARATORN — THAILAND", W / 2, 733);
+        ctx.stroke();
 
-  // Footer
-  ctx.fillStyle = "#72518f";
-  ctx.font = "17px Poppins";
-  ctx.fillText("🪼   JELLY REPUBLIC   💜   JELLIES FOREVER   🪼", W / 2, 785);
+    }
+
+
+    // Natural-looking ridge curves
+
+    const curves = [
+        [-65, 35, -90, -5, -55, -85, 0, -100],
+        [65, 35, 90, -5, 55, -85, 0, -100],
+        [-45, 65, -65, 35, -35, -20, 0, -45],
+        [45, 65, 65, 35, 35, -20, 0, -45]
+    ];
+
+    curves.forEach(function(points) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(points[0], points[1]);
+
+        ctx.bezierCurveTo(
+            points[2], points[3],
+            points[4], points[5],
+            points[6], points[7]
+        );
+
+        ctx.stroke();
+
+    });
+
+    ctx.restore();
+
 }
 
-function downloadCard() {
-  const link = document.createElement("a");
 
-  const safeName = jellyName.value
-    .trim()
-    .replace(/[^a-z0-9]/gi, "_");
+// =====================================
+// DRAW IDENTITY CARD
+// =====================================
 
-  link.download = `${safeName}_Jelly_Identity_Card.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-}
+function drawIdentityCard() {
 
-function restartQuiz() {
-  currentQuestion = 0;
-  scores = Array(7).fill(0);
-  selectedType = null;
-  uploadedImage = null;
+    const W = canvas.width;
 
-  jellyName.value = "";
-  jellyPhotoReset();
+    const H = canvas.height;
 
-  cardArea.hidden = true;
-  cardBuilder.hidden = true;
-  resultArea.hidden = true;
-  quizArea.hidden = true;
-  introArea.hidden = false;
+    ctx.clearRect(0, 0, W, H);
 
-  memberNumber = Math.floor(1000 + Math.random() * 9000);
-}
 
-function jellyPhotoReset() {
-  boomPhoto.value = "";
-}
+    // Lavender background
+
+    const background = ctx.createLinearGradient(0, 0, W, H);
+
+    background.addColorStop(0, "#f9f2ff");
+
+    background.addColorStop(0.5, "#eadcf9");
+
+    background.addColorStop(1, "#d7c2ef");
+
+    ctx.fillStyle = background;
+
+    ctx.fillRect(0, 0, W, H);
+
+
+    // Decorative background sparkles
+
+    ctx.fillStyle = "rgba(125, 88, 165, 0.12)";
+
+    ctx.font = "24px Georgia";
+
+    for (let x = 55; x < W; x += 110) {
+
+        for (let y = 55; y < H; y += 100) {
+
+            ctx.fillText("✦", x, y);
+
+        }
+
+    }
+
+
+    // Outer silver and purple borders
+
+    ctx.lineWidth = 9;
+
+    roundedRect(
+        18, 18, W - 36, H - 36,
+        28, null, "#ffffff"
+    );
+
+    ctx.lineWidth = 4;
+
+    roundedRect(
+        30, 30, W - 60, H - 60,
+        23, null, "#a98bc8"
+    );
+
+    ctx.lineWidth = 2;
+
+    roundedRect(
+        42, 42, W - 84, H - 84,
+        19, null, "#ffffff"
+    );
+
+
+    // Header
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#563578";
+
+    ctx.font = "bold 48px Georgia";
+
+    ctx.fillText("JELLY REPUBLIC", W / 2, 105);
+
+    ctx.fillStyle = "#80629e";
+
+    ctx.font = "bold 20px Georgia";
+
+    ctx.fillText("JELLIEE IDENTITY CARD", W / 2, 145);
+
+    ctx.font = "15px Georgia";
+
+    ctx.fillText("FAN-MADE COLLECTOR CARD", W / 2, 173);
+
+
+    // Header divider
+
+    ctx.strokeStyle = "#b69bcf";
+
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    ctx.moveTo(75, 190);
+
+    ctx.lineTo(1125, 190);
+
+    ctx.stroke();
+
+
+    // Boom photo frame
+
+    const photoX = 75;
+    const photoY = 220;
+    const photoW = 350;
+    const photoH = 395;
+
+    roundedRect(
+        photoX - 10,
+        photoY - 10,
+        photoW + 20,
+        photoH + 20,
+        15,
+        "#ffffff",
+        "#a98bc8"
+    );
+
+
+    // Display uploaded or default image
+
+    const image = uploadedImage ||
+        (
+            defaultBoomImage.complete &&
+            defaultBoomImage.naturalWidth > 0
+                ? defaultBoomImage
+                : null
+        );
+
+    if (image) {
+
+        drawImageCover(
+            image,
+            photoX,
+            photoY,
+            photoW,
+            photoH
+        );
+
+    } else {
+
+        ctx.fillStyle = "#d9c6ef";
+
+        ctx.fillRect(
+            photoX,
+            photoY,
+            photoW,
+            photoH
+        );
+
+        ctx.fillStyle = "#65468e";
+
+        ctx.textAlign = "center";
+
+        ctx.font = "bold 42px Georgia";
+
+        ctx.fillText(
+            "BOOM",
+            photoX + photoW / 2,
+            photoY + 180
+        );
+
+        ctx.font = "24px Georgia";
+
+        ctx.fillText(
+            "THARATORN",
+            photoX + photoW / 2,
+            photoY + 225
+        );
+
+        ctx.font = "18px Georgia";
+
+        ctx.fillText(
+            "YOUR FAVOURITE JELLY",
+            photoX + photoW / 2,
+            photoY + 270
+        );
+
+    }
+
+
+    // Photo caption
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#68478d";
+
+    ctx.font = "bold 18px Georgia";
+
+    ctx.fillText(
+        "BOOM THARATORN",
+        photoX + photoW / 2,
+        645
+    );
+
+
+    // Member details
+
+    const textX = 475;
+
+    const maxTextWidth = 470;
+
+    function drawDetail(label, value,
