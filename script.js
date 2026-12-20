@@ -1,18 +1,19 @@
-// ===============================
-// BOOM JELLY QUIZ QUESTIONS
-// ===============================
+
+// =====================================
+// 12 BOOM-RELATED QUESTIONS
+// =====================================
 
 const questions = [
 
     {
-        question: "Boom suddenly posts a new picture. What's your reaction?",
+        question: "Boom suddenly uploads a new picture. What's your reaction?",
         answers: [
             "Save it before even liking it.",
             "Zoom in like I'm investigating a crime.",
             "Scream, repost and disappear.",
             "Stare at it for the next 45 minutes."
         ],
-        types: [0, 5, 6, 3]
+        types: [0, 4, 5, 2]
     },
 
     {
@@ -23,7 +24,7 @@ const questions = [
             "Following him around like a lost puppy.",
             "Trying to act normal and failing immediately."
         ],
-        types: [4, 6, 2, 5]
+        types: [3, 5, 1, 4]
     },
 
     {
@@ -34,7 +35,7 @@ const questions = [
             "His acting and talent.",
             "The obsession with his abs. I'm not even sorry."
         ],
-        types: [4, 0, 3, 7]
+        types: [3, 0, 2, 6]
     },
 
     {
@@ -45,7 +46,7 @@ const questions = [
             "Start missing him dramatically.",
             "Become an unpaid detective looking for updates."
         ],
-        types: [1, 5, 4, 2]
+        types: [1, 4, 3, 6]
     },
 
     {
@@ -56,7 +57,7 @@ const questions = [
             "Start screaming in the group chat.",
             "Watch quietly and admire him."
         ],
-        types: [2, 4, 6, 1]
+        types: [1, 3, 5, 2]
     },
 
     {
@@ -67,7 +68,7 @@ const questions = [
             "His most handsome pictures.",
             "His acting scenes that made me emotional."
         ],
-        types: [0, 5, 7, 3]
+        types: [0, 4, 6, 2]
     },
 
     {
@@ -78,68 +79,125 @@ const questions = [
             "I tell everyone I know.",
             "I ask him for a picture and try to stay alive."
         ],
-        types: [1, 4, 6, 2]
+        types: [1, 3, 5, 4]
+    },
+
+    {
+        question: "If Boom invited you to his event, what would you do?",
+        answers: [
+            "Prepare my outfit three weeks in advance.",
+            "Make a whole list of things I want to say.",
+            "Take pictures and enjoy every second.",
+            "Probably faint before I even arrive."
+        ],
+        types: [2, 3, 5, 1]
+    },
+
+    {
+        question: "What's your biggest weakness when it comes to Boom?",
+        answers: [
+            "That smile. I'm finished.",
+            "His eyes. Don't ask me to explain.",
+            "His voice. Instant happiness.",
+            "Literally everything. I have no defence."
+        ],
+        types: [0, 6, 3, 4]
+    },
+
+    {
+        question: "Boom announces a new project. What's your response?",
+        answers: [
+            "I'll support him no matter what.",
+            "Start telling every Jelly I know.",
+            "Prepare myself for another emotional journey.",
+            "Become his unofficial PR manager."
+        ],
+        types: [3, 5, 2, 6]
+    },
+
+    {
+        question: "You find an old Boom interview you haven't watched. What do you do?",
+        answers: [
+            "Watch it immediately.",
+            "Save it for my next free moment.",
+            "Send it to the group chat.",
+            "Watch it repeatedly and analyse every detail."
+        ],
+        types: [1, 2, 5, 4]
+    },
+
+    {
+        question: "If you could tell Boom one thing, what would it be?",
+        answers: [
+            "Thank you for making so many people happy.",
+            "Please never stop smiling.",
+            "We're always cheering for you.",
+            "You have no idea how obsessed your Jellies are!"
+        ],
+        types: [3, 0, 5, 6]
     }
 
 ];
 
 
-// ===============================
-// JELLY PERSONALITIES
-// ===============================
+// =====================================
+// 7 JELLY PERSONALITIES
+// =====================================
 
 const jellyResults = [
 
     {
         name: "Strawberry Jelly 🍓",
+        title: "The Sweetest Jelly",
         description: "Sweet, affectionate and full of love. You support Boom with your whole heart."
     },
 
     {
-        name: "Blueberry Jelly 🫐",
-        description: "Calm, thoughtful and observant. You quietly notice every little Boom detail."
-    },
-
-    {
         name: "Mango Jelly 🥭",
+        title: "The Chaos Jelly",
         description: "Energetic, adventurous and playful. Every Boom update becomes an event."
     },
 
     {
         name: "Grape Jelly 🍇",
+        title: "The Dreamy Jelly",
         description: "Creative, dreamy and imaginative. Your mind is permanently in the Boom universe."
     },
 
     {
         name: "Peach Jelly 🍑",
+        title: "The Caring Jelly",
         description: "Gentle, caring and comforting. Your love and support for Boom are endless."
     },
 
     {
         name: "Lemon Jelly 🍋",
+        title: "The Savage Jelly",
         description: "Witty, curious and spontaneous. You always have something to say about Boom."
     },
 
     {
         name: "Watermelon Jelly 🍉",
+        title: "The Social Butterfly Jelly",
         description: "Cheerful, sociable and lively. You bring the whole Jelly community together."
     },
 
     {
         name: "Cherry Jelly 🍒",
+        title: "The Fearless Jelly",
         description: "Bold, passionate and determined. Nobody can compete with your dedication."
     }
 
 ];
 
 
-// ===============================
-// ELEMENTS
-// ===============================
+// =====================================
+// HTML ELEMENTS
+// =====================================
 
 const startButton = document.getElementById("startButton");
-const quizArea = document.getElementById("quizArea");
 const introArea = document.getElementById("introArea");
+const quizArea = document.getElementById("quizArea");
 
 const questionText = document.getElementById("questionText");
 const questionNumber = document.getElementById("questionNumber");
@@ -169,22 +227,22 @@ const ctx = identityCanvas.getContext("2d");
 const downloadCardButton = document.getElementById("downloadCardButton");
 
 
-// ===============================
+// =====================================
 // QUIZ VARIABLES
-// ===============================
+// =====================================
 
 let currentQuestion = 0;
 
-let scores = [0, 0, 0, 0, 0, 0, 0, 0];
+let scores = [0, 0, 0, 0, 0, 0, 0];
 
 let selectedAnswer = null;
 
 let finalResultIndex = 0;
 
 
-// ===============================
+// =====================================
 // START QUIZ
-// ===============================
+// =====================================
 
 startButton.addEventListener("click", function() {
 
@@ -197,9 +255,9 @@ startButton.addEventListener("click", function() {
 });
 
 
-// ===============================
+// =====================================
 // SHOW QUESTIONS
-// ===============================
+// =====================================
 
 function showQuestion() {
 
@@ -249,9 +307,9 @@ function showQuestion() {
 }
 
 
-// ===============================
-// NEXT BUTTON AND RESULT
-// ===============================
+// =====================================
+// NEXT BUTTON
+// =====================================
 
 nextButton.addEventListener("click", function() {
 
@@ -276,9 +334,9 @@ nextButton.addEventListener("click", function() {
 });
 
 
-// ===============================
-// SHOW RESULT
-// ===============================
+// =====================================
+// SHOW FINAL RESULT
+// =====================================
 
 function showResult() {
 
@@ -290,19 +348,24 @@ function showResult() {
 
     resultArea.style.display = "block";
 
-    resultName.textContent = jellyResults[finalResultIndex].name;
+    resultName.textContent =
+        jellyResults[finalResultIndex].name;
 
     resultDescription.textContent =
         jellyResults[finalResultIndex].description;
+
+    // Automatically assign Jelliee Title
+    jellyTitle.value =
+        jellyResults[finalResultIndex].title;
 
     cardArea.style.display = "none";
 
 }
 
 
-// ===============================
+// =====================================
 // GENERATE IDENTITY CARD
-// ===============================
+// =====================================
 
 generateCardButton.addEventListener("click", function() {
 
@@ -314,7 +377,7 @@ generateCardButton.addEventListener("click", function() {
 
     if (name === "") {
 
-        alert("Please enter your Jelly name first! 💜");
+        alert("Please enter your Jelliee Name first! 💜");
 
         jellyName.focus();
 
@@ -324,9 +387,7 @@ generateCardButton.addEventListener("click", function() {
 
     if (title === "") {
 
-        alert("Please enter your title!");
-
-        jellyTitle.focus();
+        alert("Your Jelliee Title is missing!");
 
         return;
 
@@ -363,20 +424,18 @@ generateCardButton.addEventListener("click", function() {
 });
 
 
-// ===============================
+// =====================================
 // DRAW IDENTITY CARD
-// ===============================
+// =====================================
 
 function drawIdentityCard(name, title, identity, photo) {
 
-    const canvas = identityCanvas;
-
-    const width = canvas.width;
-    const height = canvas.height;
+    const width = identityCanvas.width;
+    const height = identityCanvas.height;
 
     ctx.clearRect(0, 0, width, height);
 
-    // Main background
+    // Background
 
     const gradient = ctx.createLinearGradient(0, 0, width, height);
 
@@ -389,7 +448,7 @@ function drawIdentityCard(name, title, identity, photo) {
     ctx.fillRect(0, 0, width, height);
 
 
-    // Decorative border
+    // Decorative borders
 
     ctx.strokeStyle = "#e6d9ff";
     ctx.lineWidth = 5;
@@ -412,10 +471,7 @@ function drawIdentityCard(name, title, identity, photo) {
 
     ctx.font = "bold 18px Arial";
 
-    ctx.fillText("JELLY IDENTITY CARD", 52, 120);
-
-
-    // Fan-made label
+    ctx.fillText("JELLIEE IDENTITY CARD", 52, 120);
 
     ctx.fillStyle = "#d9c8f4";
 
@@ -424,14 +480,14 @@ function drawIdentityCard(name, title, identity, photo) {
     ctx.fillText("FAN-MADE COLLECTOR CARD", 52, 155);
 
 
-    // Silver divider
+    // Divider
 
     ctx.fillStyle = "#d8c9ee";
 
     ctx.fillRect(50, 177, 900, 3);
 
 
-    // Boom picture frame
+    // Boom photo
 
     const photoX = 55;
     const photoY = 210;
@@ -494,7 +550,7 @@ function drawIdentityCard(name, title, identity, photo) {
     }
 
 
-    // Member information
+    // Jelliee details
 
     const textX = 405;
 
@@ -502,7 +558,7 @@ function drawIdentityCard(name, title, identity, photo) {
 
     ctx.font = "bold 16px Arial";
 
-    ctx.fillText("JELLY NAME", textX, 230);
+    ctx.fillText("JELLIEE NAME", textX, 230);
 
     ctx.font = "bold 31px Arial";
 
@@ -511,7 +567,7 @@ function drawIdentityCard(name, title, identity, photo) {
 
     ctx.font = "bold 16px Arial";
 
-    ctx.fillText("YOUR TITLE", textX, 325);
+    ctx.fillText("JELLIEE TITLE", textX, 325);
 
     ctx.font = "22px Arial";
 
@@ -527,8 +583,6 @@ function drawIdentityCard(name, title, identity, photo) {
     ctx.fillText(identity.substring(0, 30), textX, 450);
 
 
-    // Jelly personality
-
     ctx.font = "bold 15px Arial";
 
     ctx.fillText("JELLY TYPE", textX, 495);
@@ -542,12 +596,9 @@ function drawIdentityCard(name, title, identity, photo) {
     );
 
 
-    // Realistic-looking decorative fingerprint
+    // Fingerprint
 
     drawFingerprint(790, 455, 115, 115);
-
-
-    // Fingerprint label
 
     ctx.fillStyle = "#f5eaff";
 
@@ -555,21 +606,21 @@ function drawIdentityCard(name, title, identity, photo) {
 
     ctx.textAlign = "center";
 
-    ctx.fillText("JELLY PRINT", 790, 580);
+    ctx.fillText("JELLIEE PRINT", 790, 580);
 
     ctx.textAlign = "left";
 
 
-    // Bottom card details
+    // Bottom details
 
     ctx.fillStyle = "#e7d8ff";
 
     ctx.font = "bold 14px Arial";
 
-    ctx.fillText("BOOM THARATORN — THAILAND", 55, 575);
+    ctx.fillText("BOOM THARATORN • JELLY REPUBLIC", 55, 575);
 
 
-    // Small decorative seal
+    // Decorative seal
 
     ctx.beginPath();
 
@@ -590,7 +641,7 @@ function drawIdentityCard(name, title, identity, photo) {
     ctx.textAlign = "left";
 
 
-    // Show the card
+    // Show card
 
     cardArea.style.display = "block";
 
@@ -602,9 +653,9 @@ function drawIdentityCard(name, title, identity, photo) {
 }
 
 
-// ===============================
+// =====================================
 // FINGERPRINT DESIGN
-// ===============================
+// =====================================
 
 function drawFingerprint(centerX, centerY, radiusX, radiusY) {
 
@@ -618,8 +669,6 @@ function drawFingerprint(centerX, centerY, radiusX, radiusY) {
 
     ctx.lineCap = "round";
 
-
-    // Multiple curved fingerprint ridges
 
     for (let i = 0; i < 15; i++) {
 
@@ -648,8 +697,6 @@ function drawFingerprint(centerX, centerY, radiusX, radiusY) {
     }
 
 
-    // Inner fingerprint curves
-
     for (let i = 0; i < 7; i++) {
 
         ctx.beginPath();
@@ -668,8 +715,6 @@ function drawFingerprint(centerX, centerY, radiusX, radiusY) {
 
     }
 
-
-    // Small curved fingerprint details
 
     ctx.beginPath();
 
@@ -702,15 +747,15 @@ function drawFingerprint(centerX, centerY, radiusX, radiusY) {
 }
 
 
-// ===============================
+// =====================================
 // DOWNLOAD IDENTITY CARD
-// ===============================
+// =====================================
 
 downloadCardButton.addEventListener("click", function() {
 
     const link = document.createElement("a");
 
-    link.download = "My-Jelly-Republic-ID.png";
+    link.download = "My-Jelliee-Identity-Card.png";
 
     link.href = identityCanvas.toDataURL("image/png");
 
@@ -719,15 +764,15 @@ downloadCardButton.addEventListener("click", function() {
 });
 
 
-// ===============================
+// =====================================
 // PLAY AGAIN
-// ===============================
+// =====================================
 
 restartButton.addEventListener("click", function() {
 
     currentQuestion = 0;
 
-    scores = [0, 0, 0, 0, 0, 0, 0, 0];
+    scores = [0, 0, 0, 0, 0, 0, 0];
 
     selectedAnswer = null;
 
