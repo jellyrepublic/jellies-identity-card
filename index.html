@@ -1,11 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>What Type of Jelly Are You?</title>
-
+    <title>The Jellyverse | Jellies Identity</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -21,8 +20,9 @@
         <p class="subtitle">A little quiz for Boom's Jellies 💜</p>
 
         <p>
-            Seven Boom-related questions, one Jelly personality
-            and your very own Jelly Republic identity card!
+            Answer 12 Boom-related questions,
+            discover your Jelly personality
+            and receive your very own Jelliee identity card!
         </p>
 
         <button id="startButton">Start Quiz 💜</button>
@@ -56,11 +56,12 @@
 
         <div class="card-builder">
 
-            <h2>💜 Create Your Jelly Identity Card</h2>
+            <h2>💜 Create Your Jelliee Identity Card</h2>
 
-            <p>Make your own identity. Every Jelly gets one!</p>
+            <p>Your identity, your rules. Welcome to the Jellyverse!</p>
 
-            <label for="jellyName">Jelly Name</label>
+            <label for="jellyName">Jelliee Name</label>
+
             <input
                 type="text"
                 id="jellyName"
@@ -68,60 +69,40 @@
                 maxlength="25"
             >
 
-            <label for="jellyTitle">Your Title</label>
+            <label for="jellyTitle">Jelliee Title</label>
+
             <input
                 type="text"
                 id="jellyTitle"
-                placeholder="Write your own title"
-                maxlength="35"
+                readonly
+                placeholder="Your quiz title appears here"
             >
 
-            <label for="jellyIdentity">Your Identity</label>
+            <label for="jellyIdentity">Choose Your Identity</label>
 
             <select id="jellyIdentity">
 
-                <option value="Boom's Number One Defender">
-                    Boom's Number One Defender
-                </option>
+                <option value="Boom's Number One Defender">Boom's Number One Defender</option>
 
-                <option value="Full-Time Boom Enthusiast">
-                    Full-Time Boom Enthusiast
-                </option>
+                <option value="Full-Time Boom Enthusiast">Full-Time Boom Enthusiast</option>
 
-                <option value="Victim of Tharatorn's Face Card">
-                    Victim of Tharatorn's Face Card
-                </option>
+                <option value="Victim of Tharatorn's Face Card">Victim of Tharatorn's Face Card</option>
 
-                <option value="Boom's Self-Appointed Wife">
-                    Boom's Self-Appointed Wife
-                </option>
+                <option value="Boom's Self-Appointed Wife">Boom's Self-Appointed Wife</option>
 
-                <option value="Professional Boom Rewatcher">
-                    Professional Boom Rewatcher
-                </option>
+                <option value="Professional Boom Rewatcher">Professional Boom Rewatcher</option>
 
-                <option value="Tharatorn's Unpaid PR Manager">
-                    Tharatorn's Unpaid PR Manager
-                </option>
+                <option value="Tharatorn's Unpaid PR Manager">Tharatorn's Unpaid PR Manager</option>
 
-                <option value="CEO of Missing Boom">
-                    CEO of Missing Boom
-                </option>
+                <option value="CEO of Missing Boom">CEO of Missing Boom</option>
 
-                <option value="Certified Jelly in Love">
-                    Certified Jelly in Love
-                </option>
+                <option value="Certified Jelly in Love">Certified Jelly in Love</option>
 
-                <option value="Boom's Biggest Cheerleader">
-                    Boom's Biggest Cheerleader
-                </option>
+                <option value="Boom's Biggest Cheerleader">Boom's Biggest Cheerleader</option>
 
-                <option value="Mentally Living in Boom's World">
-                    Mentally Living in Boom's World
-                </option>
+                <option value="Mentally Living in Boom's World">Mentally Living in Boom's World</option>
 
             </select>
-
 
             <label for="boomPhoto">Upload Your Favourite Boom Picture (Optional)</label>
 
@@ -140,7 +121,7 @@
 
         <div id="cardArea" style="display:none;">
 
-            <h2>Your Jelly Republic ID 💜</h2>
+            <h2>Your Jelliee Identity Card 💜</h2>
 
             <canvas id="identityCanvas" width="1000" height="620"></canvas>
 
