@@ -1,4 +1,3 @@
-
 // =====================================
 // 12 BOOM-RELATED QUESTIONS
 // =====================================
@@ -219,7 +218,6 @@ const ctx = canvas ? canvas.getContext("2d") : null;
 
 let currentQuestion = 0;
 let selectedType = null;
-
 let scores = Array(7).fill(0);
 
 let finalResultIndex = 0;
@@ -230,12 +228,11 @@ let memberNumber = Math.floor(1000 + Math.random() * 9000);
 
 // =====================================
 // DEFAULT BOOM PHOTO
-// Keep boom-hero.jpg in the same
-// folder as index.html and script.js.
+// Put boom-hero.jpg in the same folder
+// as index.html and script.js.
 // =====================================
 
 const defaultBoomImage = new Image();
-
 defaultBoomImage.src = "boom-hero.jpg";
 
 
@@ -244,9 +241,9 @@ defaultBoomImage.src = "boom-hero.jpg";
 // =====================================
 
 function addButtonEvent(element, callback) {
-    if (element) {
-        element.addEventListener("click", callback);
-    }
+  if (element) {
+    element.addEventListener("click", callback);
+  }
 }
 
 addButtonEvent(startButton, startQuiz);
@@ -257,14 +254,14 @@ addButtonEvent(downloadCardButton, downloadCard);
 addButtonEvent(restartButton, restartQuiz);
 addButtonEvent(restartFromCardButton, restartQuiz);
 
-addButtonEvent(backToResultButton, function() {
-    cardBuilder.hidden = true;
-    resultArea.hidden = false;
+addButtonEvent(backToResultButton, function () {
+  if (cardBuilder) cardBuilder.hidden = true;
+  if (resultArea) resultArea.hidden = false;
 });
 
-addButtonEvent(editCardButton, function() {
-    cardArea.hidden = true;
-    cardBuilder.hidden = false;
+addButtonEvent(editCardButton, function () {
+  if (cardArea) cardArea.hidden = true;
+  if (cardBuilder) cardBuilder.hidden = false;
 });
 
 
@@ -273,21 +270,25 @@ addButtonEvent(editCardButton, function() {
 // =====================================
 
 function startQuiz() {
+  currentQuestion = 0;
+  scores = Array(7).fill(0);
+  selectedType = null;
 
-    currentQuestion = 0;
+  if (introArea) introArea.hidden = true;
+  if (resultArea) resultArea.hidden = true;
+  if (cardBuilder) cardBuilder.hidden = true;
+  if (cardArea) cardArea.hidden = true;
 
-    scores = Array(7).fill(0);
+  if (quizArea) quizArea.hidden = false;
 
-    selectedType = null;
+  showQuestion();
 
-    introArea.hidden = true;
-    resultArea.hidden = true;
-    cardBuilder.hidden = true;
-    cardArea.hidden = true;
-
-    quizArea.hidden = false;
-
-    showQuestion();
+  if (quizArea) {
+    quizArea.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
 
 
@@ -296,57 +297,67 @@ function startQuiz() {
 // =====================================
 
 function showQuestion() {
+  const question = questions[currentQuestion];
 
-    const question = questions[currentQuestion];
+  if (!question) return;
 
-    selectedType = null;
+  selectedType = null;
 
-    nextButton.disabled = true;
+  if (nextButton) nextButton.disabled = true;
 
+  if (questionNumber) {
     questionNumber.textContent =
-        "QUESTION " + (currentQuestion + 1) +
-        " / " + questions.length;
+      "QUESTION " + (currentQuestion + 1) +
+      " / " + questions.length;
+  }
 
-    const progress =
-        (currentQuestion / questions.length) * 100;
+  const progress = (currentQuestion / questions.length) * 100;
 
+  if (progressBar) {
     progressBar.style.width = progress + "%";
+  }
 
+  if (progressLabel) {
     progressLabel.textContent =
-        Math.round(progress) + "% completed";
+      Math.round(progress) + "% completed";
+  }
 
+  if (questionText) {
     questionText.textContent = question.question;
+  }
 
-    answerButtons.innerHTML = "";
+  if (!answerButtons) return;
 
-    question.answers.forEach(function(answer, index) {
+  answerButtons.innerHTML = "";
 
-        const button = document.createElement("button");
+  question.answers.forEach(function (answer, index) {
+    const button = document.createElement("button");
 
-        button.className = "answer-button";
+    button.type = "button";
+    button.className = "answer-button";
+    button.textContent = answer;
 
-        button.textContent = answer;
+    button.addEventListener("click", function () {
+      answerButtons.querySelectorAll(".answer-button").forEach(function (btn) {
+        btn.classList.remove("selected");
+      });
 
-        button.addEventListener("click", function() {
+      button.classList.add("selected");
 
-            document.querySelectorAll(".answer-button").forEach(function(btn) {
-                btn.classList.remove("selected");
-            });
+      selectedType = question.types[index];
 
-            button.classList.add("selected");
-
-            selectedType = question.types[index];
-
-            nextButton.disabled = false;
-        });
-
-        answerButtons.appendChild(button);
+      if (nextButton) nextButton.disabled = false;
     });
 
+    answerButtons.appendChild(button);
+  });
+
+  if (nextButton) {
     nextButton.textContent =
-        currentQuestion === questions.length - 1
-            ? "See My Result 💜"
-            : "Next Question";
+      currentQuestion === questions.length - 1
+        ? "See My Result 💜"
+        : "Next Question";
+  }
 }
 
 
@@ -355,23 +366,16 @@ function showQuestion() {
 // =====================================
 
 function nextQuestion() {
+  if (selectedType === null) return;
 
-    if (selectedType === null) {
-        return;
-    }
+  scores[selectedType]++;
+  currentQuestion++;
 
-    scores[selectedType]++;
-
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-
-        showQuestion();
-
-    } else {
-
-        showResult();
-    }
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
 }
 
 
@@ -380,35 +384,35 @@ function nextQuestion() {
 // =====================================
 
 function showResult() {
+  if (quizArea) quizArea.hidden = true;
+  if (resultArea) resultArea.hidden = false;
 
-    quizArea.hidden = true;
+  const highestScore = Math.max(...scores);
+  const winners = [];
 
-    resultArea.hidden = false;
+  scores.forEach(function (score, index) {
+    if (score === highestScore) {
+      winners.push(index);
+    }
+  });
 
-    const highestScore = Math.max(...scores);
+  finalResultIndex =
+    winners[Math.floor(Math.random() * winners.length)];
 
-    const winners = [];
+  const result = jellyResults[finalResultIndex];
 
-    scores.forEach(function(score, index) {
+  if (resultName) resultName.textContent = result.name;
+  if (resultDescription) resultDescription.textContent = result.description;
 
-        if (score === highestScore) {
-            winners.push(index);
-        }
+  if (progressBar) progressBar.style.width = "100%";
+  if (progressLabel) progressLabel.textContent = "100% completed";
+
+  if (resultArea) {
+    resultArea.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
-
-    finalResultIndex = winners[
-        Math.floor(Math.random() * winners.length)
-    ];
-
-    const result = jellyResults[finalResultIndex];
-
-    resultName.textContent = result.name;
-
-    resultDescription.textContent = result.description;
-
-    progressBar.style.width = "100%";
-
-    progressLabel.textContent = "100% completed";
+  }
 }
 
 
@@ -417,17 +421,20 @@ function showResult() {
 // =====================================
 
 function openCardBuilder() {
+  if (resultArea) resultArea.hidden = true;
+  if (cardBuilder) cardBuilder.hidden = false;
+  if (cardArea) cardArea.hidden = true;
 
-    resultArea.hidden = true;
+  if (jellyTitle) {
+    jellyTitle.value = jellyResults[finalResultIndex].title;
+  }
 
-    cardBuilder.hidden = false;
-
-    cardArea.hidden = true;
-
-    // Automatically assign Jelliee Title
-
-    jellyTitle.value =
-        jellyResults[finalResultIndex].title;
+  if (cardBuilder) {
+    cardBuilder.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
 
 
@@ -436,77 +443,60 @@ function openCardBuilder() {
 // =====================================
 
 function generateCard() {
+  if (!jellyName || !jellyTitle || !boomPhoto) return;
 
-    const name = jellyName.value.trim();
+  const name = jellyName.value.trim();
 
-    if (name === "") {
+  if (name === "") {
+    alert("Please enter your Jelliee Name first! 💜");
+    jellyName.focus();
+    return;
+  }
 
-        alert("Please enter your Jelliee Name first! 💜");
+  if (!canvas || !ctx) {
+    alert("The identity card canvas could not be found.");
+    return;
+  }
 
-        jellyName.focus();
+  jellyTitle.value = jellyResults[finalResultIndex].title;
 
-        return;
-    }
+  const file = boomPhoto.files && boomPhoto.files[0];
 
-    if (!canvas || !ctx) {
-        alert("The identity card canvas could not be found.");
-        return;
-    }
+  if (file) {
+    const reader = new FileReader();
 
-    jellyTitle.value =
-        jellyResults[finalResultIndex].title;
+    reader.onload = function (event) {
+      const image = new Image();
 
-    const file = boomPhoto.files[0];
+      image.onload = function () {
+        uploadedImage = image;
+        showGeneratedCard();
+      };
 
-    if (file) {
+      image.onerror = function () {
+        alert("This picture could not be opened. Please try another image.");
+      };
 
-        const reader = new FileReader();
+      image.src = event.target.result;
+    };
 
-        reader.onload = function(event) {
+    reader.onerror = function () {
+      alert("Could not read this image. Please try again.");
+    };
 
-            const image = new Image();
+    reader.readAsDataURL(file);
+  } else {
+    uploadedImage = null;
 
-            image.onload = function() {
-
-                uploadedImage = image;
-
-                showGeneratedCard();
-            };
-
-            image.onerror = function() {
-
-                alert("This picture could not be opened. Please try another image.");
-            };
-
-            image.src = event.target.result;
-        };
-
-        reader.onerror = function() {
-            alert("Could not read this image. Please try again.");
-        };
-
-        reader.readAsDataURL(file);
-
+    if (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0) {
+      showGeneratedCard();
     } else {
-
-        uploadedImage = null;
-
-        if (
-            defaultBoomImage.complete &&
-            defaultBoomImage.naturalWidth > 0
-        ) {
-
-            showGeneratedCard();
-
-        } else {
-
-            defaultBoomImage.onload = showGeneratedCard;
-
-            defaultBoomImage.onerror = function() {
-                showGeneratedCard();
-            };
-        }
+      defaultBoomImage.onload = showGeneratedCard;
+      defaultBoomImage.onerror = function () {
+        showGeneratedCard();
+      };
     }
+  }
 }
 
 
@@ -515,57 +505,79 @@ function generateCard() {
 // =====================================
 
 function showGeneratedCard() {
+  drawIdentityCard();
 
-    drawIdentityCard();
-
-    cardBuilder.hidden = true;
-
+  if (cardBuilder) cardBuilder.hidden = true;
+  if (cardArea) {
     cardArea.hidden = false;
 
     cardArea.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+      behavior: "smooth",
+      block: "start"
     });
+  }
 }
 
 
 // =====================================
 // DRAW ROUNDED RECTANGLE
-// Compatible with older browsers
 // =====================================
 
 function roundedRect(x, y, width, height, radius, fill, stroke) {
+  ctx.beginPath();
 
-    ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, width, height, radius);
+  } else {
+    const r = Math.min(radius, width / 2, height / 2);
 
-    if (typeof ctx.roundRect === "function") {
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + width - r, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + r);
+    ctx.lineTo(x + width, y + height - r);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+  }
 
-        ctx.roundRect(x, y, width, height, radius);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
 
-    } else {
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+}
 
-        const r = Math.min(radius, width / 2, height / 2);
 
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + width - r, y);
-        ctx.quadraticCurveTo(x + width, y, x + width, y + r);
-        ctx.lineTo(x + width, y + height - r);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-        ctx.lineTo(x + r, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-    }
+// =====================================
+// DRAW ROUNDED PATH FOR IMAGE CLIPPING
+// =====================================
 
-    if (fill) {
-        ctx.fillStyle = fill;
-        ctx.fill();
-    }
+function roundedRectPath(x, y, width, height, radius) {
+  ctx.beginPath();
 
-    if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.stroke();
-    }
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, width, height, radius);
+  } else {
+    const r = Math.min(radius, width / 2, height / 2);
+
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + width - r, y);
+    ctx.quadraticCurveTo(x + width, y, x + width - r, y + r);
+    ctx.lineTo(x + width, y + height - r);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+    ctx.lineTo(x + r, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+  }
+
+  ctx.closePath();
 }
 
 
@@ -574,81 +586,35 @@ function roundedRect(x, y, width, height, radius, fill, stroke) {
 // =====================================
 
 function drawImageCover(image, x, y, width, height) {
+  if (!image || !image.width || !image.height) return;
 
-    const imageRatio = image.width / image.height;
+  const imageRatio = image.width / image.height;
+  const boxRatio = width / height;
 
-    const boxRatio = width / height;
+  let sx = 0;
+  let sy = 0;
+  let sw = image.width;
+  let sh = image.height;
 
-    let sx = 0;
-    let sy = 0;
-    let sw = image.width;
-    let sh = image.height;
+  if (imageRatio > boxRatio) {
+    sw = image.height * boxRatio;
+    sx = (image.width - sw) / 2;
+  } else {
+    sh = image.width / boxRatio;
+    sy = (image.height - sh) / 2;
+  }
 
-    if (imageRatio > boxRatio) {
+  ctx.save();
+  roundedRectPath(x, y, width, height, 15);
+  ctx.clip();
 
-        sw = image.height * boxRatio;
+  ctx.drawImage(
+    image,
+    sx, sy, sw, sh,
+    x, y, width, height
+  );
 
-        sx = (image.width - sw) / 2;
-
-    } else {
-
-        sh = image.width / boxRatio;
-
-        sy = (image.height - sh) / 2;
-    }
-
-    ctx.save();
-
-    ctx.beginPath();
-
-    roundedRectPath(x, y, width, height, 15);
-
-    ctx.clip();
-
-    ctx.drawImage(
-        image,
-        sx,
-        sy,
-        sw,
-        sh,
-        x,
-        y,
-        width,
-        height
-    );
-
-    ctx.restore();
-}
-
-
-// =====================================
-// ROUNDED PATH FOR IMAGE CLIPPING
-// =====================================
-
-function roundedRectPath(x, y, width, height, radius) {
-
-    ctx.beginPath();
-
-    if (typeof ctx.roundRect === "function") {
-
-        ctx.roundRect(x, y, width, height, radius);
-
-    } else {
-
-        const r = Math.min(radius, width / 2, height / 2);
-
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + width - r, y);
-        ctx.quadraticCurveTo(x + width, y, x + width - r, y + r);
-        ctx.lineTo(x + width, y + height - r);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-        ctx.lineTo(x + r, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-    }
-
-    ctx.closePath();
+  ctx.restore();
 }
 
 
@@ -657,123 +623,94 @@ function roundedRectPath(x, y, width, height, radius) {
 // =====================================
 
 function fitText(text, x, y, maxWidth, fontSize, fontFamily) {
+  let size = fontSize;
 
-    let size = fontSize;
+  ctx.font = "bold " + size + "px " + fontFamily;
 
+  while (
+    ctx.measureText(text).width > maxWidth &&
+    size > 13
+  ) {
+    size--;
     ctx.font = "bold " + size + "px " + fontFamily;
+  }
 
-    while (
-        ctx.measureText(text).width > maxWidth &&
-        size > 13
-    ) {
-
-        size--;
-
-        ctx.font = "bold " + size + "px " + fontFamily;
-    }
-
-    ctx.fillText(text, x, y);
+  ctx.fillText(text, x, y);
 }
 
 
 // =====================================
-// REALISTIC DECORATIVE FINGERPRINT
+// DECORATIVE FINGERPRINT
 // =====================================
 
 function drawFingerprint(centerX, centerY, size) {
+  ctx.save();
+  ctx.translate(centerX, centerY);
 
-    ctx.save();
+  ctx.strokeStyle = "#77549a";
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
 
-    ctx.translate(centerX, centerY);
+  for (let i = 0; i < 13; i++) {
+    const scale = 1 - i * 0.065;
 
-    ctx.strokeStyle = "#77549a";
+    if (scale < 0.22) continue;
 
-    ctx.lineWidth = 2.5;
+    ctx.beginPath();
 
-    ctx.lineCap = "round";
+    ctx.ellipse(
+      0, 0,
+      size * 0.62 * scale,
+      size * 0.82 * scale,
+      0,
+      Math.PI * 0.12,
+      Math.PI * 1.88
+    );
 
-    ctx.lineJoin = "round";
+    ctx.stroke();
+  }
 
+  for (let i = 0; i < 6; i++) {
+    const rx = size * (0.28 - i * 0.032);
+    const ry = size * (0.40 - i * 0.045);
 
-    // Main fingerprint ridges
+    ctx.beginPath();
 
-    for (let i = 0; i < 13; i++) {
+    ctx.ellipse(
+      0,
+      -size * 0.04,
+      rx,
+      ry,
+      0.15,
+      0,
+      Math.PI * 1.8
+    );
 
-        const scale = 1 - i * 0.065;
+    ctx.stroke();
+  }
 
-        if (scale < 0.22) {
-            continue;
-        }
+  const curves = [
+    [-65, 35, -90, -5, -55, -85, 0, -100],
+    [65, 35, 90, -5, 55, -85, 0, -100],
+    [-45, 65, -65, 35, -35, -20, 0, -45],
+    [45, 65, 65, 35, 35, -20, 0, -45]
+  ];
 
-        const rx = size * 0.62 * scale;
+  curves.forEach(function (points) {
+    ctx.beginPath();
+    ctx.moveTo(points[0], points[1]);
 
-        const ry = size * 0.82 * scale;
+    ctx.bezierCurveTo(
+      points[2], points[3],
+      points[4], points[5],
+      points[6], points[7]
+    );
 
-        ctx.beginPath();
+    ctx.stroke();
+  });
 
-        ctx.ellipse(
-            0,
-            0,
-            rx,
-            ry,
-            0,
-            Math.PI * 0.12,
-            Math.PI * 1.88
-        );
-
-        ctx.stroke();
-    }
-
-
-    // Central fingerprint whorl
-
-    for (let i = 0; i < 6; i++) {
-
-        const rx = size * (0.28 - i * 0.032);
-
-        const ry = size * (0.40 - i * 0.045);
-
-        ctx.beginPath();
-
-        ctx.ellipse(
-            0,
-            -size * 0.04,
-            rx,
-            ry,
-            0.15,
-            0,
-            Math.PI * 1.8
-        );
-
-        ctx.stroke();
-    }
-
-
-    // Natural-looking ridge curves
-
-    const curves = [
-        [-65, 35, -90, -5, -55, -85, 0, -100],
-        [65, 35, 90, -5, 55, -85, 0, -100],
-        [-45, 65, -65, 35, -35, -20, 0, -45],
-        [45, 65, 65, 35, 35, -20, 0, -45]
-    ];
-
-    curves.forEach(function(points) {
-
-        ctx.beginPath();
-
-        ctx.moveTo(points[0], points[1]);
-
-        ctx.bezierCurveTo(
-            points[2], points[3],
-            points[4], points[5],
-            points[6], points[7]
-        );
-
-        ctx.stroke();
-    });
-
-    ctx.restore();
+  ctx.restore();
 }
 
 
@@ -782,39 +719,31 @@ function drawFingerprint(centerX, centerY, size) {
 // =====================================
 
 function drawDetail(label, value, x, y, maxWidth) {
+  ctx.textAlign = "left";
 
-    ctx.textAlign = "left";
+  ctx.fillStyle = "#9879b5";
+  ctx.font = "bold 17px Arial";
+  ctx.fillText(label.toUpperCase(), x, y);
 
-    ctx.fillStyle = "#9879b5";
+  ctx.fillStyle = "#4f326e";
+  ctx.font = "bold 25px Arial";
 
-    ctx.font = "bold 17px Arial";
+  fitText(
+    String(value || "JELLY"),
+    x,
+    y + 38,
+    maxWidth,
+    25,
+    "Arial"
+  );
 
-    ctx.fillText(label.toUpperCase(), x, y);
+  ctx.strokeStyle = "#c4acd9";
+  ctx.lineWidth = 1.5;
 
-    ctx.fillStyle = "#4f326e";
-
-    ctx.font = "bold 25px Arial";
-
-    fitText(
-        String(value || "JELLY"),
-        x,
-        y + 38,
-        maxWidth,
-        25,
-        "Arial"
-    );
-
-    ctx.strokeStyle = "#c4acd9";
-
-    ctx.lineWidth = 1.5;
-
-    ctx.beginPath();
-
-    ctx.moveTo(x, y + 53);
-
-    ctx.lineTo(x + maxWidth, y + 53);
-
-    ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, y + 53);
+  ctx.lineTo(x + maxWidth, y + 53);
+  ctx.stroke();
 }
 
 
@@ -823,51 +752,210 @@ function drawDetail(label, value, x, y, maxWidth) {
 // =====================================
 
 function drawIdentityCard() {
+  const W = canvas.width;
+  const H = canvas.height;
 
-    const W = canvas.width;
-    const H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
 
-    ctx.clearRect(0, 0, W, H);
+  // Background
+  const background = ctx.createLinearGradient(0, 0, W, H);
+  background.addColorStop(0, "#f9f2ff");
+  background.addColorStop(0.5, "#eadcf9");
+  background.addColorStop(1, "#d7c2ef");
 
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, W, H);
 
-    // Lavender background
+  // Background sparkles
+  ctx.fillStyle = "rgba(125, 88, 165, 0.12)";
+  ctx.font = "24px Georgia";
 
-    const background = ctx.createLinearGradient(0, 0, W, H);
-
-    background.addColorStop(0, "#f9f2ff");
-    background.addColorStop(0.5, "#eadcf9");
-    background.addColorStop(1, "#d7c2ef");
-
-    ctx.fillStyle = background;
-
-    ctx.fillRect(0, 0, W, H);
-
-
-    // Decorative background sparkles
-
-    ctx.fillStyle = "rgba(125, 88, 165, 0.12)";
-
-    ctx.font = "24px Georgia";
-
-    for (let x = 55; x < W; x += 110) {
-
-        for (let y = 55; y < H; y += 100) {
-
-            ctx.fillText("✦", x, y);
-        }
+  for (let x = 55; x < W; x += 110) {
+    for (let y = 55; y < H; y += 100) {
+      ctx.fillText("✦", x, y);
     }
+  }
+
+  // Outer borders
+  ctx.lineWidth = 9;
+  roundedRect(18, 18, W - 36, H - 36, 28, null, "#ffffff");
+
+  ctx.lineWidth = 4;
+  roundedRect(30, 30, W - 60, H - 60, 23, null, "#9879b5");
+
+  // Header
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#583779";
+  ctx.font = "bold 43px Georgia";
+  ctx.fillText("JELLY REPUBLIC", W / 2, 105);
+
+  ctx.fillStyle = "#9879b5";
+  ctx.font = "bold 19px Arial";
+  ctx.fillText("OFFICIAL JELLY COMMUNITY IDENTITY", W / 2, 143);
+
+  // Decorative line
+  ctx.strokeStyle = "#b69acb";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.lineTo(W - 75, 170);
+  ctx.stroke();
+
+  // Photo frame
+  const photoX = 85;
+  const photoY = 220;
+  const photoW = 380;
+  const photoH = 430;
+
+  ctx.fillStyle = "#ffffff";
+  roundedRect(
+    photoX - 10,
+    photoY - 10,
+    photoW + 20,
+    photoH + 20,
+    22,
+    "#ffffff",
+    "#b69acb"
+  );
+
+  const imageToDraw =
+    uploadedImage ||
+    (defaultBoomImage.complete && defaultBoomImage.naturalWidth > 0
+      ? defaultBoomImage
+      : null);
+  if (imageToDraw) {
+    drawImageCover(imageToDraw, photoX, photoY, photoW, photoH);
+  } else {
+    ctx.fillStyle = "#e9dcf5";
+    roundedRect(photoX, photoY, photoW, photoH, 15, "#e9dcf5");
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#77549a";
+    ctx.font = "bold 28px Arial";
+    ctx.fillText("BOOM", photoX + photoW / 2, photoY + 190);
+    ctx.font = "20px Arial";
+    ctx.fillText("THARATORN", photoX + photoW / 2, photoY + 230);
+  }
+
+  // Photo caption
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#583779";
+  ctx.font = "bold 22px Arial";
+  ctx.fillText("BOOM THARATORN", photoX + photoW / 2, 690);
+
+  // Member information
+  const infoX = 535;
+  const infoWidth = 570;
+  drawDetail(
+    "JELLIEE NAME",
+    jellyName ? jellyName.value.trim() : "JELLY",
+    infoX,
+    245,
+    infoWidth
+  );
+
+  drawDetail(
+    "JELLIEE TITLE",
+    jellyTitle ? jellyTitle.value : jellyResults[finalResultIndex].title,
+    infoX,
+    345,
+    infoWidth
+  );
+
+  const identityValue =
+    jellyIdentity && jellyIdentity.value
+      ? jellyIdentity.options[jellyIdentity.selectedIndex].text
+      : "JELLY";
+
+  drawDetail(
+    "JELLIEE IDENTITY",
+    identityValue,
+    infoX,
+    445,
+    infoWidth
+  );
+  drawDetail(
+    "MEMBER NUMBER",
+    "JR-" + memberNumber,
+    infoX,
+    545,
+    infoWidth
+  );
+
+  // Fingerprint
+  drawFingerprint(1000, 680, 65);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#77549a";
+  ctx.font = "bold 15px Arial";
+  ctx.fillText("JELLY PRINT", 1000, 765);
+
+  // Footer
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#76518f";
+  ctx.font = "bold 16px Arial";
+  ctx.fillText(
+    "UNOFFICIAL FAN-MADE CARD • NOT ISSUED OR ENDORSED BY BOOM",
+    W / 2,
+    755
+  );
+}
+
+// =====================================
+// DOWNLOAD IDENTITY CARD
+// =====================================
+
+function downloadCard() {
+  if (!canvas) {
+    alert("The identity card could not be found.");
+    return;
+  }
+
+  try {
+    const link = document.createElement("a");
+
+    link.download = "Jellies-Identity-Card.png";
+    link.href = canvas.toDataURL("image/png");
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    alert("The card could not be downloaded. Please try again.");
+  }
+}
 
 
-    // Outer silver and purple borders
+// =====================================
+// RESTART QUIZ
+// =====================================
 
-    ctx.lineWidth = 9;
+function restartQuiz() {
+  currentQuestion = 0;
+  selectedType = null;
+  scores = Array(7).fill(0);
+  finalResultIndex = 0;
+  uploadedImage = null;
 
-    roundedRect(
-        18, 18, W - 36, H - 36,
-        28, null, "#ffffff"
-    );
+  memberNumber = Math.floor(1000 + Math.random() * 9000);
 
-    ctx.lineWidth = 4;
+  if (introArea) introArea.hidden = false;
+  if (quizArea) quizArea.hidden = true;
+  if (resultArea) resultArea.hidden = true;
+  if (cardBuilder) cardBuilder.hidden = true;
+  if (cardArea) cardArea.hidden = true;
 
-    roundedRect(
-        30, 30, W - 60, H - 60
+  if (jellyName) jellyName.value = "";
+  if (jellyTitle) jellyTitle.value = "";
+
+  if (boomPhoto) boomPhoto.value = "";
+
+  if (progressBar) progressBar.style.width = "0%";
+  if (progressLabel) progressLabel.textContent = "0% completed";
+
+  if (nextButton) nextButton.disabled = true;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
